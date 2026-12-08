@@ -98,8 +98,9 @@ theorem ex_1_3 : Ex_1_3_Spec := by
         rintro _ ⟨alpha, beta, rfl⟩
         change fibreDet a (extProd alpha beta) - fibreDet b (extProd alpha beta) = 0
         rw [hExtDet a alpha beta, hExtDet b alpha beta, sub_self]
-      have h_cl_le : AddSubgroup.closure extSet ≤ diffHom.ker :=
-        AddSubgroup.closure_le.mpr h_gen_sub
+      have h_cl_le : AddSubgroup.closure extSet ≤ diffHom.ker := by
+        rw [AddSubgroup.closure_le]
+        exact h_gen_sub
       have h_in_ker : gamma ∈ diffHom.ker := h_cl_le hMem
       change fibreDet a gamma - fibreDet b gamma = 0 at h_in_ker
       exact sub_eq_zero.mp h_in_ker
