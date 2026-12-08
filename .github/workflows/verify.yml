@@ -1,0 +1,44 @@
+name: Verify Lean 4 Paper Formalization (Preprojective Kunneth & Twisted Hall Slope Factorization)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic-harness:
+    name: "Gates 1–4: DAG Bijection, Freeze-Lock & Strict Hazard Audit"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate Blueprint DAG & LaTeX Bijection
+        run: python3 -m harness.cli validate-dag
+      - name: Verify Statement Freeze Lock
+        run: python3 -m harness.cli verify-freeze
+      - name: Run Strict Static Hygiene, Non-Vacuity & Hazard Audit
+        run: python3 -m harness.cli audit-static --strict-pda
+      - name: Run Harness Unit Tests
+        run: python3 -m unittest discover -s tests -v
+
+  lean-kernel-audit:
+    name: "Gate 5: Mathlib4 Build & Kernel Axiom Audit"
+    runs-on: ubuntu-latest
+    needs: deterministic-harness
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: leanprover/lean-action@v1
+      - name: Run FinalAudit axiom gate & dependency diff
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 -m harness.cli audit-lean

@@ -1,0 +1,7 @@
+.lake/
+build/
+__pycache__/
+*.pyc
+.DS_Store
+blueprint/web/
+blueprint/print/

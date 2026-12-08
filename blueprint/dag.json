@@ -1,0 +1,1123 @@
+{
+  "paper_title": "The K\u00fcnneth formula for preprojective stacks and integral slope factorization for the twisted Hall product (Zhou & Zhu, Nov 2026)",
+  "standing_assumptions_by_section": {
+    "1": [
+      "Q = (I, E) is a finite quiver permitting self-loops and multiple parallel arrows",
+      "Full coefficient torus T = C_q^* x prod_{e in E} C_{t_e}^* with R(T) = Z[q^{+/-1}, t_e^{+/-1}] and A_T = K(Rep(T))",
+      "Diagonal T-action on products of stacks and twisted determinant line L_{v_1, v_2}^{int} = det(U) (x) det(B)^{-1}[r - s]"
+    ],
+    "2": [
+      "Q = (I, E) finite multi-quiver; v in N^I with G_v = prod_{i in I} GL(V_i) and g_v = oplus_{i in I} End(V_i)",
+      "Tripled quiver Q_tilde adjoins loops omega_i of T-weight q; auxiliary grading T_gr = C_{r_gr}^* / mu_2 with potential character u = r_gr^2"
+    ],
+    "3": [
+      "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+      "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+    ],
+    "4": [
+      "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+      "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "ext:barwick_quillen_bgt",
+      "kind": "external_hypothesis",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Literature [Bar15, Qui73, BGT13, BGT14]",
+      "paper_statement": "Connective algebraic K-theory of canonical stable enhancements, lax symmetric monoidal external product over BT, Barwick's Theorem of the Heart identifying K(M) with K(Coh_{G_hat}(Y)) and K(t_0 M) -> K(M) on derived zero loci, and Quillen devissage on Noetherian unipotent-invariant filtrations.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "citation": "Barwick (2015) Thm 6.1; Quillen (1973); Blumberg-Gepner-Tabuada (2013, 2014)",
+      "lean_spec": "Paper.ExternalHypotheses.BarwickQuillenBGTLiterature",
+      "spec_file": "Paper/ExternalHypotheses.lean",
+      "status": "stated",
+      "uses": [],
+      "back_translation": "Scoped Prop structure encoding Barwick Theorem of the Heart truncation compatibility, Quillen devissage inflation on unipotent-invariant filtrations, and linearly reductive isotypic Kunneth decomposition for BH."
+    },
+    {
+      "id": "ext:thomason_equivariant",
+      "kind": "external_hypothesis",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Literature [Tho87]",
+      "paper_statement": "Thomason equivariant K-theory localization cofibre sequence K(Z) -> K(M) -> K(U) for closed/open substacks over BT (Theorem 2.7) and equivariant vector-bundle homotopy invariance p^* : K(M) -> K(E) (Theorem 4.1).",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "citation": "Thomason (1987) Theorems 2.7 and 4.1",
+      "lean_spec": "Paper.ExternalHypotheses.ThomasonEquivariantKTheoryLiterature",
+      "spec_file": "Paper/ExternalHypotheses.lean",
+      "status": "stated",
+      "uses": [],
+      "back_translation": "Scoped Prop structure encoding Thomason equivariant K-theory 2-out-of-3 localization along closed/open substack triples over BT and equivariant vector-bundle homotopy invariance."
+    },
+    {
+      "id": "ext:lurie_connective",
+      "kind": "external_hypothesis",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Literature [Lur17]",
+      "paper_statement": "Derived tensor product of connective modules over a connective commutative ring spectrum A preserves connectivity and preserves right-exact two-step free presentations on pi_0.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "citation": "Lurie, Higher Algebra (2017), Corollary 7.2.1.23",
+      "lean_spec": "Paper.ExternalHypotheses.LurieConnectiveTensorLiterature",
+      "spec_file": "Paper/ExternalHypotheses.lean",
+      "status": "stated",
+      "uses": [],
+      "back_translation": "Scoped Prop structure encoding Lurie Cor 7.2.1.23 connectivity preservation and right-exact presentation of connective derived tensor products on pi_0."
+    },
+    {
+      "id": "ext:koszul_kernel_bznp",
+      "kind": "external_hypothesis",
+      "tier": "core",
+      "section": "2",
+      "paper_ref": "Literature [Isik13, Hir17, Pre11, BZNP17]",
+      "paper_statement": "Derived-zero-locus Koszul/Orlov equivalence Theta : D^b Coh_T(Y_v) -> MF_T^{gr}(X_v^{Q_tilde}, f_W), two-cut regrading K_0 commutative square between Y_v and Z_v^{Q^l}, and Ben-Zvi-Nadler-Preygel relative kernel equivalence D^b Coh_{T_tilde}(X_0) ~= Fun_{Perf(S)}^{ex}(Perf(BT_tilde), Perf_{T_tilde}(X)).",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; v in N^I with G_v = prod_{i in I} GL(V_i) and g_v = oplus_{i in I} End(V_i)",
+        "Tripled quiver Q_tilde adjoins loops omega_i of T-weight q; auxiliary grading T_gr = C_{r_gr}^* / mu_2 with potential character u = r_gr^2"
+      ],
+      "citation": "Isik (2013) Thm 3.6; Hirano (2017); Preygel (2011); Ben-Zvi-Nadler-Preygel (2017) Thm 1.1.3",
+      "lean_spec": "Paper.ExternalHypotheses.KoszulOrlovBZNPLiterature",
+      "spec_file": "Paper/ExternalHypotheses.lean",
+      "status": "stated",
+      "uses": [],
+      "back_translation": "Scoped Prop structure encoding the two-cut regrading K_0 commutative square between preprojective and incidence stacks, empty-product K_0 base case, spectrum-to-K_0 inductive step, and BZNP relative kernel equivalence."
+    },
+    {
+      "id": "ext:pt_quasi_bps_sod",
+      "kind": "external_hypothesis",
+      "tier": "core",
+      "section": "2",
+      "paper_ref": "Literature [PT24, PT25, PT26, HLS20, BP26]",
+      "paper_statement": "Critical window Verdier quotient realization A_0 / A_0^{perf} in MF_T^{gr}(X, f), highest-weight vs all-weight window equivalence (chi + rho - delta in P_v iff |<lambda, gamma - delta>| <= n_lambda / 2), Koszul-Hall compatibility Theta H_lambda^Y ~= H_lambda^X Theta', Koszul character restriction at omega = 0, and Borel-Weil-Bott filtration & adjunction vanishing.",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; v in N^I with G_v = prod_{i in I} GL(V_i) and g_v = oplus_{i in I} End(V_i)",
+        "Tripled quiver Q_tilde adjoins loops omega_i of T-weight q; auxiliary grading T_gr = C_{r_gr}^* / mu_2 with potential character u = r_gr^2"
+      ],
+      "citation": "Padurariu-Toda (2024, 2025, 2026); Halpern-Leistner-Sam (2020) Prop 3.8; Bu-Padurariu-Toda (2026) Sec 2.3",
+      "lean_spec": "Paper.ExternalHypotheses.PTQuasiBPSSODLiterature",
+      "spec_file": "Paper/ExternalHypotheses.lean",
+      "status": "stated",
+      "uses": [],
+      "back_translation": "Scoped Prop structure encoding Verdier quotient critical-window realization, Koszul omega=0 character restriction, and Borel-Weil-Bott strict weight-positivity RHom vanishing."
+    },
+    {
+      "id": "ext:vv_pad_negut_shuffle",
+      "kind": "external_hypothesis",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Literature [CG97, VV22, Pad23-2, Pad24, Neg23, Neg23-2]",
+      "paper_statement": "Derived three-step flag base-change associativity of categorical Hall correspondences, fraction-field wheel-shuffle character isomorphism iota_v (x)_{R(T)} F -> S_v, and fraction-field straight-line shuffle slope factorization.",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "citation": "Chriss-Ginzburg (1997); Varagnolo-Vasserot (2022); Padurariu (2023, 2024); Negut (2023) Thm 1.1 & Cor 2.16",
+      "lean_spec": "Paper.ExternalHypotheses.VVPadNegutHallShuffleLiterature",
+      "spec_file": "Paper/ExternalHypotheses.lean",
+      "status": "stated",
+      "uses": [],
+      "back_translation": "Scoped Prop structure encoding three-step derived flag associativity, fraction-field wheel-shuffle character isomorphism, and rational straight-line shuffle slope factorization."
+    },
+    {
+      "id": "defn:2_1",
+      "kind": "definition",
+      "tier": "core",
+      "section": "2",
+      "paper_ref": "Definition 2.1 (def:preproj, L365-L372)",
+      "paper_statement": "Derived preprojective stack Y_v^{Q_bar} := [(Rep_{Q_bar}(v) x_{g_v^*}^R {0}) / G_v] with torus action (q, (t_e)) * (X_e, Y_{e^*}) = (t_e^{-1} X_e, t_e q^{-1} Y_{e^*}) and twisted determinant line L_{v_1, v_2}^{int} = det(U) (x) det(B)^{-1}[r - s].",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; v in N^I with G_v = prod_{i in I} GL(V_i) and g_v = oplus_{i in I} End(V_i)",
+        "Tripled quiver Q_tilde adjoins loops omega_i of T-weight q; auxiliary grading T_gr = C_{r_gr}^* / mu_2 with potential character u = r_gr^2"
+      ],
+      "lean_spec": "Paper.Defs.Defn21DerivedPreprojectiveStack",
+      "spec_file": "Paper/Defs.lean",
+      "status": "stated",
+      "uses": [],
+      "back_translation": "Doubled multi-quiver representation matrices (X_e, Y_{e*}) over a commutative ring R with preprojective moment map mu_v(X, Y)_i and twisted determinant ranks r, s and shift r - s."
+    },
+    {
+      "id": "defn:2_2",
+      "kind": "definition",
+      "tier": "core",
+      "section": "2",
+      "paper_ref": "Definition 2.2 (def:potential, L446-L454)",
+      "paper_statement": "Canonical cubic potential W = sum_{e in E} (omega_{t(e)} e e^* - omega_{s(e)} e^* e) on the tripled quiver Q_tilde and its trace f_W = Tr W = sum_{i in I} Tr(omega_i mu_v(X, Y)_i).",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; v in N^I with G_v = prod_{i in I} GL(V_i) and g_v = oplus_{i in I} End(V_i)",
+        "Tripled quiver Q_tilde adjoins loops omega_i of T-weight q; auxiliary grading T_gr = C_{r_gr}^* / mu_2 with potential character u = r_gr^2"
+      ],
+      "lean_spec": "Paper.Defs.Defn22CanonicalCubicPotential",
+      "spec_file": "Paper/Defs.lean",
+      "status": "stated",
+      "uses": [
+        "defn:2_1"
+      ],
+      "back_translation": "Tripled multi-quiver representation adjoining endomorphism loops omega_i to Defn21DerivedPreprojectiveStack with canonical cubic potential trace f_W = sum_e (Tr(omega_{t(e)} X_e Y_{e*}) - Tr(omega_{s(e)} Y_{e*} X_e))."
+    },
+    {
+      "id": "defn:2_3",
+      "kind": "definition",
+      "tier": "core",
+      "section": "2",
+      "paper_ref": "Definition 2.3 (def:quasi-bps, L563-L577)",
+      "paper_statement": "Smooth window M(v; delta) subset D^b Coh_T(X_v^{Q_tilde}) generated by bundles O (x) Gamma_{G_v}(chi) (x) eta with chi + rho - delta in P_v (equivalently |<lambda, gamma - delta>| <= n_lambda / 2), and quasi-BPS category S(v; delta) = MF_T^{gr}(M(v; delta), f_W).",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; v in N^I with G_v = prod_{i in I} GL(V_i) and g_v = oplus_{i in I} End(V_i)",
+        "Tripled quiver Q_tilde adjoins loops omega_i of T-weight q; auxiliary grading T_gr = C_{r_gr}^* / mu_2 with potential character u = r_gr^2"
+      ],
+      "lean_spec": "Paper.Defs.Defn23QuasiBPSWindow",
+      "spec_file": "Paper/Defs.lean",
+      "status": "stated",
+      "uses": [
+        "defn:2_2"
+      ],
+      "back_translation": "All-weight quasi-BPS window predicate |(lam, gamma - delta)| <= (1/2) n_lam for all real cocharacters lam, where n_lam = sum_{e, a, b} |lam_{s(e), a} - lam_{t(e), b}|."
+    },
+    {
+      "id": "defn:3_1",
+      "kind": "definition",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Definition 3.1 (def:test-stack, L776-L790)",
+      "paper_statement": "Test quotient stack W = [W / G'], BT fibre product M x_{BT} [W / T] ~= [(Y x W) / (G_hat x G')] (reducing to [(X x W) / T] with diagonal T-action), external product map kappa_{M, W}, and the universal spectrum Kunneth property.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Defs.Defn31UniversalSpectrumKunneth",
+      "spec_file": "Paper/Defs.lean",
+      "status": "stated",
+      "uses": [],
+      "back_translation": "Universal spectrum Kunneth predicate over BT requiring invertibility of the external product kappa_{M, W} against every finite-type test quotient stack W."
+    },
+    {
+      "id": "defn:3_5",
+      "kind": "definition",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Definition 3.5 (def:refined-jordan, L962-L978)",
+      "paper_statement": "Refined Jordan datum tau = (lambda^{(i, r)})_{i in I, 1 <= r <= K} for v in N^I with sum_{r=1}^K |lambda^{(i, r)}| = v_i and every column r containing at least one nonempty partition (K = 0 for v = 0), defining stratum g_{v, tau}.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Defs.Defn35RefinedJordanDatum",
+      "spec_file": "Paper/Defs.lean",
+      "status": "stated",
+      "uses": [],
+      "back_translation": "Refined Jordan datum array of partitions (lambda^{(i, r)})_{i in I, r in Fin K} allowing empty individual cells while enforcing vertex row sums v_i and at least one nonempty block per column."
+    },
+    {
+      "id": "defn:4_1",
+      "kind": "definition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Definition 4.1 (def:slope-window, L1601-L1625)",
+      "paper_statement": "Slope window W(v; m) defined by m * k - (v - k, k)_Q <= <lambda_k, chi> <= m * k + (k, v - k)_Q for all 0 <= k <= v, critical window S^{win}(v; m), and slope window module B_{m, v}^{win} subset K_T(Y_v^{Q_bar}) (with B_{m, 0}^{win} = R(T)).",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Defs.Defn41SlopeWindow",
+      "spec_file": "Paper/Defs.lean",
+      "status": "stated",
+      "uses": [
+        "defn:2_1",
+        "defn:2_2",
+        "defn:2_3"
+      ],
+      "back_translation": "Weyl-symmetric slope window weight predicate requiring m . k - (v - k, k)_Q <= (lambda_S, chi) <= m . k + (k, v - k)_Q for every subset indicator cocharacter lambda_S with vertex cardinalities k."
+    },
+    {
+      "id": "lem:2_4",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "2",
+      "paper_ref": "Lemma 2.4 (lem:transfer, L635-L662)",
+      "paper_statement": "Graded windows and Hall induction (Transfer Lemma): for a T_tilde-equivariant correspondence Z_alpha <-a_alpha- S_alpha -b_alpha-> X with a_alpha^* f_alpha = b_alpha^* f, H_alpha is Perf(S)-linear with Ri_* H_{alpha,0} E ~= H_alpha R(i_alpha)_* E and Li^* H_alpha M ~= H_{alpha,0} Li_alpha^* M, transferring smooth window containments and Perf(S)-linear semiorthogonal decompositions to critical windows in MF_T^{gr}(X, f).",
+      "standing_assumptions": [
+        "Q = (I, E) finite multi-quiver; v in N^I with G_v = prod_{i in I} GL(V_i) and g_v = oplus_{i in I} End(V_i)",
+        "Tripled quiver Q_tilde adjoins loops omega_i of T-weight q; auxiliary grading T_gr = C_{r_gr}^* / mu_2 with potential character u = r_gr^2"
+      ],
+      "lean_spec": "Paper.Statements.Sec2.Lem_2_4_Spec",
+      "lean_proof": "Paper.Proofs.Sec2.lem_2_4",
+      "spec_file": "Paper/Statements/Sec2.lean",
+      "proof_file": "Paper/Proofs/Sec2.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec2_transfer",
+      "status": "stated",
+      "uses": [
+        "defn:2_2",
+        "defn:2_3",
+        "ext:koszul_kernel_bznp",
+        "ext:pt_quasi_bps_sod"
+      ],
+      "back_translation": "For any T_tilde-equivariant Hall correspondence with potential pullback equality a_alpha^* f_alpha = b_alpha^* f and derived base-change identities, zero-fibre pullbacks agree, smooth window containments transfer to critical prewindows and perfect subwindows, and smooth component bijections induce bijections on critical and perfect windows."
+    },
+    {
+      "id": "lem:3_2",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Lemma 3.2 (lem:permanence, L809-L821)",
+      "paper_statement": "Permanence of the universal spectrum Kunneth property over BT: (1) two-out-of-three along closed/open localization sequences, (2) finite closed filtrations and finite disjoint unions of open-and-closed substacks, and (3) vector bundle equivalences E -> M.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Lem_3_2_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.lem_3_2",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:3_1",
+        "ext:thomason_equivariant"
+      ],
+      "back_translation": "Universal spectrum Kunneth satisfies (1) 2-out-of-3 along closed/open localization triples over BT, (2) induction along finite closed filtrations, and (3) invariance under T-equivariant vector bundles."
+    },
+    {
+      "id": "lem:3_3",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Lemma 3.3 (lem:pi0-tensor, L844-L854)",
+      "paper_statement": "For connective modules M, N over a connective commutative ring spectrum A, the canonical lax monoidal map beta_{M, N} : pi_0(M) (x)_{pi_0(A)} pi_0(N) -> pi_0(M (x)_A^L N) is a natural isomorphism.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Lem_3_3_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.lem_3_3",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "ext:lurie_connective"
+      ],
+      "back_translation": "For any exact two-step R0-module presentation F1 ->[f] F0 ->[g] M0 -> 0 and R0-module N0, the cokernel of (f (x) id_N0) is R0-linearly isomorphic to M0 (x)_{R0} N0."
+    },
+    {
+      "id": "ex:3_4",
+      "kind": "example",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Example 3.4 (ex:two-cuts, L935-L944)",
+      "paper_statement": "Two-vertex quiver with loop X_1 : V_1 -> V_1 and arrow X_2 : V_2 -> V_1: Tr W = Tr(omega_1([X_1, Y_1] + X_2 Y_2)) - Tr(omega_2 Y_2 X_2) = Tr(Y_1[omega_1, X_1]) + Tr(Y_2(omega_1 X_2 - X_2 omega_2)), matching the omega-cut moment equations with the Y-cut incidence equations.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Ex_3_4_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.ex_3_4",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:2_2"
+      ],
+      "back_translation": "On the two-vertex quiver with loop X_1 and arrow X_2, Tr(omega_1([X_1, Y_1] + X_2 Y_2)) - Tr(omega_2 Y_2 X_2) equals Tr(Y_1[omega_1, X_1]) + Tr(Y_2(omega_1 X_2 - X_2 omega_2)) and vanishes under either cut."
+    },
+    {
+      "id": "lem:3_6",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Lemma 3.6 (lem:closure, L1017-L1025)",
+      "paper_statement": "For every refined Jordan datum tau, the Zariski closure of g_{v, tau} in g_v is Ad(G_v)(z_tau + cl(O_tau) + n_tau), with dim g_{v, tau} = K + dim G_v - dim l_tau + dim O_tau = dim(G_v x^{P_tau} F).",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Lem_3_6_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.lem_3_6",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:3_5"
+      ],
+      "back_translation": "For every refined Jordan datum tau, every column has size M_r >= 1, dim g_v = dim l_tau + 2 dim n_tau, and K + dim g_v - dim l_tau + dim O_tau equals dim(G_v / P_tau) + (K + dim O_tau + dim n_tau)."
+    },
+    {
+      "id": "prop:3_7",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Proposition 3.7 (prop:frontier, L1056-L1073)",
+      "paper_statement": "The decomposition g_v = bigsqcup_tau g_{v, tau} satisfies the frontier condition, defines an antisymmetric partial order tau' <= tau with cl(g_{v, tau}) = bigsqcup_{tau' <= tau} g_{v, tau'}, each g_{v, tau} is locally closed, and g_{v, <= d} is closed and (G_v, T)-invariant.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Prop_3_7_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.prop_3_7",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:3_5",
+        "lem:3_6"
+      ],
+      "back_translation": "Under the frontier dichotomy and strict dimension drop on distinct stratum closures, closure containment defines an antisymmetric partial order with cl(g_{v, tau}) = union_{tau_prime <= tau} g_{v, tau_prime}, each stratum is locally closed, every dimension sublevel union equals a finite union of closures, and collision surjections force K_prime <= K."
+    },
+    {
+      "id": "lem:3_8",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Lemma 3.8 (lem:hom-cz, L1133-L1141)",
+      "paper_statement": "For finite-dimensional C[z]-modules M, N with Jordan block partitions lambda(c) and nu(c) at each eigenvalue c, dim Hom_{C[z]}(M, N) = sum_c sum_{a, b >= 1} min(lambda_a(c), nu_b(c)).",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Lem_3_8_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.lem_3_8",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:3_5"
+      ],
+      "back_translation": "Over any commutative ring R and block sizes a, b, the R[z]-intertwiner submodule Hom_{R[z]}(R[z]/z^a, R[z]/z^b) is R-linearly isomorphic to R^{min(a, b)}, summing over two partitions to jordanPairMinSum."
+    },
+    {
+      "id": "lem:3_9",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Lemma 3.9 (lem:incidence-bundle, L1150-L1158)",
+      "paper_statement": "For every refined Jordan datum tau, the projection Z_{v, tau}^{Q^l} -> [g_{v, tau} / G_v] is a T-equivariant vector bundle of rank sum_{e in E} sum_{r=1}^K sum_{a, b >= 1} min(lambda_a^{(s(e), r)}, lambda_b^{(t(e), r)}).",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Lem_3_9_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.lem_3_9",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:3_5",
+        "lem:3_8"
+      ],
+      "back_translation": "Over any refined Jordan datum tau and field F, the total dimension of arrow-and-column block intertwiner spaces equals incidenceFibreRank tau."
+    },
+    {
+      "id": "lem:3_10",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Lemma 3.10 (lem:root-ordering, L1187-L1204)",
+      "paper_statement": "For positive multiplicities M = (M_1, ..., M_K) with sum N >= 1, polynomial map psi(a) = prod_{r=1}^K (t - a_r)^{M_r} on Conf_K, and stabilizer H_M = {sigma in S_K | M_{sigma(r)} = M_r}, the map H_M x Conf_K -> Conf_K x_{Y_M} Conf_K given by (sigma, a) |-> (a, sigma a) with (sigma a)_m = a_{sigma^{-1}(m)} is a bijection.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Lem_3_10_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.lem_3_10",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:3_5"
+      ],
+      "back_translation": "Over any field F and positive multiplicities M_1, ..., M_K >= 1, the polynomial psi(a) = prod_r (X - a_r)^{M_r} is H_M-invariant, (sigma, a) |-> (a, sigma a) is a bijection H_M x Conf_K(F) -> Conf_K(F) x_{Y_M} Conf_K(F), and every distinct-root residue product is nonzero."
+    },
+    {
+      "id": "prop:3_11",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Proposition 3.11 (prop:stratum-conf, L1222-L1231)",
+      "paper_statement": "For every refined Jordan datum tau, there is an isomorphism of quotient stacks [g_{v, tau} / (T x G_v)] ~= [Conf_K(C) / S_hat_tau] over BT, where S_hat_tau = (S_tau >|< Gamma_tau) >|< T.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Prop_3_11_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.prop_3_11",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:3_1",
+        "defn:3_5",
+        "lem:3_10"
+      ],
+      "back_translation": "For every refined Jordan datum tau, column symmetries preserve M_r >= 1, equal-characteristic configurations determine a unique permutation in H_M, d_l(q) Lambda_l(q a) = q Lambda_l(a) d_l(q) on every Jordan block, and stack isomorphism with [Conf_K / S_hat_tau] transfers universal spectrum Kunneth."
+    },
+    {
+      "id": "lem:3_12",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Lemma 3.12 (lem:levi-decomp, L1323-L1338)",
+      "paper_statement": "Levi decomposition S_tau = U_tau >|< L_tau with L_tau = prod_{i, r, l} GL_{m_{i, r, l}} and connected unipotent kernel U_tau = 1 + J (proved nilpotent via strict Z-weight jump 2k - l), inducing S_tilde_tau = U_tau >|< H_tau and S_hat_tau = U_tau >|< (T x H_tau).",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Lem_3_12_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.lem_3_12",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:3_5",
+        "prop:3_11"
+      ],
+      "back_translation": "Under basis weight w(l, k) = 2k - l, all three Jacobson radical block transitions strictly increase w, any strictly weight-increasing matrix N over a finite index set satisfies N^{|Idx|} = 0, and Kronecker block torus scaling commutes with Levi matrices."
+    },
+    {
+      "id": "lem:3_13",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Lemma 3.13 (lem:unipotent-inflation, L1377-L1385)",
+      "paper_statement": "For an exact sequence 1 -> U -> H_hat -> H -> 1 with U unipotent acting trivially on a finite-type scheme B and H_hat -> T factoring through H, inflation induces an A_T-module equivalence K(Coh_H(B)) -> K(Coh_{H_hat}(B)).",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Lem_3_13_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.lem_3_13",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "ext:barwick_quillen_bgt"
+      ],
+      "back_translation": "Any nonincreasing integer dimension sequence that strictly drops whenever positive reaches 0 or drops by at least n in n steps, and unipotent inflation equivalence transfers universal spectrum Kunneth between [B/H] and [B/H_hat]."
+    },
+    {
+      "id": "lem:3_14",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Lemma 3.14 (lem:BH-kunneth, L1405-L1408)",
+      "paper_statement": "For any complex reductive algebraic group H (possibly disconnected), the T-stack BH with trivial T-action satisfies the universal spectrum Kunneth property.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Lem_3_14_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.lem_3_14",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:3_1",
+        "ext:barwick_quillen_bgt"
+      ],
+      "back_translation": "Any reductive classifying stack BH with finite-support isotypic decomposition satisfies universal spectrum Kunneth, and (Irr ->_0 R0) (x)_{R0} KW is R0-linearly isomorphic to Irr ->_0 KW."
+    },
+    {
+      "id": "prop:3_15",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Proposition 3.15 (prop:strata-kunneth, L1431-L1435)",
+      "paper_statement": "For every refined Jordan datum tau, both [Conf_K(C) / S_hat_tau] -> BT and the incidence stratum Z_{v, tau}^{Q^l} satisfy the universal spectrum Kunneth property.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Prop_3_15_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.prop_3_15",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:3_1",
+        "defn:3_5",
+        "lem:3_2",
+        "lem:3_9",
+        "prop:3_11",
+        "lem:3_12",
+        "lem:3_13",
+        "lem:3_14"
+      ],
+      "back_translation": "By strong induction along coordinate-collision filtrations combined with unipotent inflation and vector-bundle invariance, both [Conf_K(C)/S_hat_tau] and the incidence stratum Z_{v, tau}^{Q^l} satisfy universal spectrum Kunneth."
+    },
+    {
+      "id": "thm:3_16",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "3",
+      "paper_ref": "Theorem 3.16 (thm:incidence-kunneth, L1510-L1513)",
+      "paper_statement": "For every v in N^I, the classical incidence stack Z_v^{Q^l} satisfies the universal spectrum Kunneth property.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Thm_3_16_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.thm_3_16",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:3_1",
+        "lem:3_2",
+        "prop:3_7",
+        "prop:3_15"
+      ],
+      "back_translation": "Pulling back the closed dimension filtration of g_v to Z_v^{Q^l} and inducting upward over strata proves that Z_v^{Q^l} satisfies universal spectrum Kunneth for every dimension vector v."
+    },
+    {
+      "id": "thm:3_17",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "3",
+      "paper_ref": "Theorem 3.17 (thm:preproj-kunneth, L1535-L1544)",
+      "paper_statement": "For any dimension vectors v_1, v_2 in N^I, the external-product map kappa_{v_1, v_2} : K_T(Y_{v_1}^{Q_bar}) (x)_{R(T)} K_T(Y_{v_2}^{Q_bar}) -> K_T(Y_{v_1}^{Q_bar} x Y_{v_2}^{Q_bar}) with diagonal T-action is an isomorphism of R(T)-modules.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Thm_3_17_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.thm_3_17",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "defn:2_1",
+        "defn:2_2",
+        "defn:3_1",
+        "lem:3_3",
+        "thm:3_16",
+        "ext:barwick_quillen_bgt",
+        "ext:koszul_kernel_bznp"
+      ],
+      "back_translation": "Combining Theorem 3.16 on Z_{v_1}^{Q^l} against test stack Z_{v_2}^{Q^l} with Lemma 3.3 and the two-cut regrading square establishes the K_0 external Kunneth isomorphism for Y_{v_1} x Y_{v_2}."
+    },
+    {
+      "id": "cor:3_18",
+      "kind": "corollary",
+      "tier": "core",
+      "section": "3",
+      "paper_ref": "Corollary 3.18 (cor:k-fold-kunneth, L1553-L1562)",
+      "paper_statement": "For any finite tuple of dimension vectors (v_j)_{j=1}^k, external product induces an R(T)-module isomorphism bigotimes_{j=1}^k K_T(Y_{v_j}^{Q_bar}) -> K_T(prod_{j=1}^k Y_{v_j}^{Q_bar}) with diagonal T-action.",
+      "standing_assumptions": [
+        "Quotient stacks M = [Y / G_hat] -> BT over finite-type complex schemes with complex linear algebraic group actions",
+        "Connective algebraic K-theory spectrum K(M) as an A_T-module with K_T(X) = pi_0 K_T(X)"
+      ],
+      "lean_spec": "Paper.Statements.Sec3.Cor_3_18_Spec",
+      "lean_proof": "Paper.Proofs.Sec3.cor_3_18",
+      "spec_file": "Paper/Statements/Sec3.lean",
+      "proof_file": "Paper/Proofs/Sec3.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
+      "status": "stated",
+      "uses": [
+        "lem:3_3",
+        "thm:3_16",
+        "thm:3_17",
+        "ext:koszul_kernel_bznp"
+      ],
+      "back_translation": "Inducting on tuple length k >= 0 via Theorem 3.16, Lemma 3.3, Theorem 3.17, and the two-cut regrading square establishes k-fold K_0 external Kunneth for both Z_v^{Q^l} and Y_v^{Q_bar}."
+    },
+    {
+      "id": "lem:4_2",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.2 (lem:char-in-P, L1658-L1661)",
+      "paper_statement": "For every m in R^I and v in N^I, the shuffle character map satisfies iota_v(B_{m, v}^{win}) subset P_{m, v} (homogeneous of central degree m * v in Z and satisfying deg_k F <= m * k + (k, v - k)_Q for all 0 <= k <= v).",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_2_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_2",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "defn:4_1",
+        "ext:pt_quasi_bps_sod"
+      ],
+      "back_translation": "Every integral weight w in W(v; m) forces integral central degree m . v = sum w in Z and satisfies all prefix shuffle degree bounds m . k + (k, v - k)_Q, as does the supremum degree across any nonempty finite support."
+    },
+    {
+      "id": "prop:4_3",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Proposition 4.3 (prop:window-comp, L1689-L1696)",
+      "paper_statement": "Window comparison: for every m in R^I and v != 0, W(v; m) = M(v; m + delta(v)) and S^{win}(v; m) = S(v; m + delta(v)), via indicator midpoint identity <lambda_S, delta(v)> = ((k, v - k)_Q - (v - k, k)_Q) / 2 and superlevel cocharacter decomposition.",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Prop_4_3_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.prop_4_3",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "defn:2_3",
+        "defn:4_1"
+      ],
+      "back_translation": "For every subset S of Omega(v) with vertex cardinalities k, n_{lambda_S} = (k, v - k)_Q + (v - k, k)_Q and (lambda_S, delta(v)) = ((k, v - k)_Q - (v - k, k)_Q)/2, yielding exact equivalence Defn41SlopeWindow Q v m chi <-> Defn23QuasiBPSWindow Q v (m + delta(v)) chi."
+    },
+    {
+      "id": "lem:4_4",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.4 (lem:smooth-hall-contain, L1772-L1780)",
+      "paper_statement": "Smooth twisted Hall containment: for every m in R^I, H_lambda^{X, tau} maps M(v_1; m + delta(v_1)) [x] M(v_2; m + delta(v_2)) into M(v_1 + v_2; m + delta(v_1 + v_2)) (and T_tilde-equivariantly in Perf_{T_tilde}).",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_4_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_4",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "defn:2_3",
+        "ext:pt_quasi_bps_sod"
+      ],
+      "back_translation": "Cross-block shifted centres satisfy (m + delta(v_1 + v_2)) - ((m + delta(v_1)) (+) (m + delta(v_2))) = (1/2)(sum U + sum V), and every Weyl-reflected Koszul-Borel-Weil-Bott weight twisted by tau = sum V lies in M(v_1 + v_2; m + delta(v_1 + v_2))."
+    },
+    {
+      "id": "prop:4_5",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Proposition 4.5 (prop:window-subalg, L1832-L1839)",
+      "paper_statement": "Integral window subalgebras: for every slope m in R^I, B_m^{win} is a subalgebra of A_Q^{+, twist} under twisted Hall multiplication *_{int}.",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Prop_4_5_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.prop_4_5",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "defn:2_1",
+        "defn:4_1",
+        "lem:2_4",
+        "prop:4_3",
+        "lem:4_4",
+        "ext:pt_quasi_bps_sod"
+      ],
+      "back_translation": "Twisted Hall weight combinations preserve Defn41SlopeWindow Q (-; m), and whenever windowSubmodule m contains 1 and is closed under twisted Hall multiplication, it forms an R(T)-subalgebra of A_Q^{+, twist}."
+    },
+    {
+      "id": "ex:4_6",
+      "kind": "example",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Example 4.6 (ex:one-vertex-no-arrows, L1857-L1876)",
+      "paper_statement": "One vertex with no arrows at dimensions (1, 1) and slope 0: ordinary Hall multiplication yields fibre character 1 - q[Gamma_{GL_2}(-1, 1)] with nontrivial gauge weights +/-1 outside S(v; 0), whereas twisted *_{int} introduces -x from det(U)[1] and yields gauge-trivial character 1 + q inside S(v; 0).",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Ex_4_6_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.ex_4_6",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "defn:2_1",
+        "defn:4_1"
+      ],
+      "back_translation": "For 1 vertex and 0 arrows at (1, 1) and slope 0, S(2; 0) allows only trivial weight 0 and excludes (-1, 1), det(U)[1] has (r, s, r - s) = (1, 0, 1), untwisted Demazure character gives 1 - q(x^{-1} + 1 + x), and twisted Demazure character gives 1 + q."
+    },
+    {
+      "id": "lem:4_7",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.7 (lem:cell-partition, L1929-L1931)",
+      "paper_statement": "Every real weight w in M(v)_R belongs to a unique cell c_lambda + P_lambda^D via the unique minimizer p of the strictly convex function F_w(p) = Psi(w - delta(v) - p) on compact convex P^D.",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_7_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_7",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "defn:4_1"
+      ],
+      "back_translation": "For every catty-corner curve mu, each coordinate mu_i : R -> R is bijective, and for every nonempty compact convex Weyl-invariant polytope P^D and real weight w, there exists a unique label lambda with w in c_lambda + P_lambda^D."
+    },
+    {
+      "id": "lem:4_8",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.8 (lem:dom-antidom, L1943-L1947)",
+      "paper_statement": "Every dominant weight has an antidominant cell label; conversely, if lambda is antidominant and w in c_lambda + P_lambda^D is Levi-dominant for G_v^lambda, then w is dominant for G_v.",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_8_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_8",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "lem:4_7"
+      ],
+      "back_translation": "For any w in c_lambda + P_lambda^D, dominance of w implies antidominance of lambda, and antidominance of lambda plus Levi-dominance of w implies dominance of w."
+    },
+    {
+      "id": "lem:4_9",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.9 (lem:finite-sublevel, L1960-L1963)",
+      "paper_statement": "For every B >= 0, only finitely many labels lambda in N(v)_R with E(lambda) <= B have cells c_lambda + P_lambda^D containing an integral weight.",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_9_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_9",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "lem:4_7"
+      ],
+      "back_translation": "For every catty-corner curve mu, compact convex Weyl polytope P^D, and energy bound B >= 0, only finitely many labels lambda with E(lambda) <= B contain an integral weight in their cell."
+    },
+    {
+      "id": "lem:4_10",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.10 (lem:comb-bound, L1971-L1983)",
+      "paper_statement": "Combinatorial weight bound: for antidominant lambda, lambda', cell weights w = c_lambda + u and w' = c_{lambda'} + u', negative-weight sum v_J, and z = sigma(w - v_J + rho) - rho, <lambda', z - w'> >= <lambda', sigma M_lambda - M_{lambda'}> >= E(lambda') - E(lambda), with strict second inequality unless sigma lambda = lambda'.",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_10_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_10",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "lem:4_7"
+      ],
+      "back_translation": "For every catty-corner curve mu, supporting-plane convexity gives (lambda_prime, sigma M_lambda - M_{lambda_prime}) >= E(lambda_prime) - E(lambda) with equality iff sigma lambda = lambda_prime, and cell weights obey (lambda_prime, z - w_prime) >= (lambda_prime, sigma M_lambda - M_{lambda_prime}) >= E(lambda_prime) - E(lambda)."
+    },
+    {
+      "id": "prop:4_11",
+      "kind": "proposition",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Proposition 4.11 (prop:smooth-sod, L2037-L2047)",
+      "paper_statement": "Smooth categorical decomposition: Perf(X) = <H_lambda^X M_lambda>_lambda indexed by antidominant real cocharacters ordered by decreasing energy E(lambda), with full faithfulness on M_lambda, orthogonality of equal-energy components, and finite energy filtrations.",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Prop_4_11_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.prop_4_11",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "lem:4_7",
+        "lem:4_8",
+        "lem:4_9",
+        "lem:4_10",
+        "ext:pt_quasi_bps_sod"
+      ],
+      "back_translation": "Distinct antidominant cocharacters have disjoint Weyl orbits, Bott terms for E(lambda) <= E(lambda_prime) (lambda != lambda_prime) and J != empty self-terms pair strictly positively, and dominant surviving J != empty Bott terms drop strictly in energy within a finite active sublevel."
+    },
+    {
+      "id": "thm:4_12",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "4",
+      "paper_ref": "Theorem 4.12 (thm:cat-slope, L2126-L2148)",
+      "paper_statement": "Categorical slope decomposition: for any catty-corner curve mu : R -> R^I, D^b Coh_T(Y_v^{Q_bar}) = <H_{v_bullet}^{Y, int}(S_{mu(t_bullet), v_bullet}^{ext})> ordered by decreasing energy E(v_bullet, t_bullet) = sum_{j, i} v_{j, i} (t_j mu_i(t_j) - int_0^{t_j} mu_i(s) ds), matching shifted block centres via theta_hat_l - xi_l^+ = -delta(v - v_l).",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Thm_4_12_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.thm_4_12",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "defn:2_1",
+        "defn:2_3",
+        "lem:2_4",
+        "prop:4_11",
+        "ext:pt_quasi_bps_sod"
+      ],
+      "back_translation": "Along any catty-corner curve mu, multi-step determinant twists cancel via theta_hat_l - xi_l^+ = -(1/2)(A_Q - A_Q^t)(a_l + b_l) to shift centres to mu(t_l) + delta(v_l), block cocharacter energy equals non-negative cattyCornerEnergy, and each nonzero block central degree d in Z uniquely determines t in R."
+    },
+    {
+      "id": "lem:4_13",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.13 (lem:external-windows, L2240-L2251)",
+      "paper_statement": "External products of windows: each inclusion S_{m_r, v_r} -> D^b Coh_T(Y_r) induces a split R(T)-injection K_0(S_{m_r, v_r}) -> K_T(Y_r) identifying K_0(S_{m, v}) ~= B_{m, v}^{win}, and external product induces bigotimes_{r=1}^k K_0(C_r) ~= K_0(S_{m_bullet, v_bullet}^{ext}).",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_13_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_13",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "defn:4_1",
+        "cor:3_18",
+        "prop:4_3",
+        "lem:4_9",
+        "thm:4_12"
+      ],
+      "back_translation": "The shifted line curve m + s 1 is catty-corner with block energy (1/2)|w|t^2 vanishing for w != 0 iff t = 0, zero-energy projections split and restrict block-preserving module isomorphisms to zero-energy isomorphisms, and k-fold preprojective Kunneth holds."
+    },
+    {
+      "id": "thm:4_14",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "4",
+      "paper_ref": "Theorem 4.14 (thm:int-fact, L2300-L2311)",
+      "paper_statement": "For any catty-corner curve mu : R -> R^I, ordered twisted Hall multiplication induces an R(T)-module isomorphism bigotimes^->_{t in R} B_{mu(t)}^{win} -> A_Q^{+, twist}.",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Thm_4_14_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.thm_4_14",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "defn:2_1",
+        "defn:4_1",
+        "prop:4_3",
+        "prop:4_5",
+        "lem:4_9",
+        "thm:4_12",
+        "lem:4_13"
+      ],
+      "back_translation": "Along any catty-corner curve mu, slope windows match shifted quasi-BPS windows with unique central-degree parameters and k-fold Kunneth, degree-0 projection splits unit insertions, and sublevel-injective exhaustive block multiplication lifts to an R(T)-linear isomorphism onto A_Q^{+, twist}."
+    },
+    {
+      "id": "lem:4_15",
+      "kind": "lemma",
+      "tier": "core",
+      "section": "4",
+      "paper_ref": "Lemma 4.15 (lem:bicharacter, L2341-L2352)",
+      "paper_statement": "For classes a, b of dimensions u, v, the shuffle character map satisfies iota_{u+v}(a *_{int} b) = C(u, v) (iota_u(a) star iota_v(b)) with explicit unit bicharacter C(u, v) = q^{u * v} prod_{e: i -> j} t_e^{u_i v_j} q^{u_j v_i} in R(T)^x, which is non-symmetric (not a dimension-rescaling coboundary) whenever Q has a non-loop arrow.",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Lem_4_15_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.lem_4_15",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "defn:2_1",
+        "ext:vv_pad_negut_shuffle"
+      ],
+      "back_translation": "All three flag Euler factor identities and 2-cocycle associativity equations hold for bicharacterUnit C(u, v), every dimension-rescaling coboundary is symmetric, and any non-loop arrow e_0 admits unit specializations with C(e_i, e_j) = u_0 != 1 = C(e_j, e_i) ruling out coboundary trivialization."
+    },
+    {
+      "id": "cor:4_16",
+      "kind": "corollary",
+      "tier": "main",
+      "section": "4",
+      "paper_ref": "Corollary 4.16 (cor:shuffle-id, L2391-L2398)",
+      "paper_statement": "For every m in R^I and v in N^I, the shuffle character map identifies B_{m, v}^{win} (x)_{R(T)} F ~= S_v cap (P_{m, v} (x)_{R(T)} F) over F = Frac R(T).",
+      "standing_assumptions": [
+        "Adjacency matrix A_Q = (A_{ij}) with orientation shift delta(v)_i = (1/2) sum_j (A_{ij} - A_{ji}) v_j in R^I",
+        "Catty-corner curve mu : R -> R^I is coordinatewise continuous, strictly increasing, and coercive (lim_{t -> +/-infty} mu_i(t) = +/-infty)"
+      ],
+      "lean_spec": "Paper.Statements.Sec4.Cor_4_16_Spec",
+      "lean_proof": "Paper.Proofs.Sec4.cor_4_16",
+      "spec_file": "Paper/Statements/Sec4.lean",
+      "proof_file": "Paper/Proofs/Sec4.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
+      "status": "stated",
+      "uses": [
+        "defn:4_1",
+        "lem:4_2",
+        "thm:4_14",
+        "lem:4_15",
+        "ext:barwick_quillen_bgt",
+        "ext:vv_pad_negut_shuffle"
+      ],
+      "back_translation": "Ordered bicharacter products map to nonzero elements of Frac R(T), nonzero scalar block-diagonal bijections over a field yield block linear equivalences, and floor/ceiling-preserving slope perturbations m -> m_prime preserve integral slope windows and shuffle degree bounds identically."
+    },
+    {
+      "id": "thm:1_1",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "1",
+      "paper_ref": "Theorem 1.1 (thm:intro-preproj-kunneth, L151-L161)",
+      "paper_statement": "For v_1, v_2 in N^I, external product induces an R(T)-module isomorphism kappa_{v_1, v_2} : K_T(Y_{v_1}^{Q_bar}) (x)_{R(T)} K_T(Y_{v_2}^{Q_bar}) -> K_T(Y_{v_1}^{Q_bar} x Y_{v_2}^{Q_bar}) with diagonal T-action.",
+      "standing_assumptions": [
+        "Q = (I, E) is a finite quiver permitting self-loops and multiple parallel arrows",
+        "Full coefficient torus T = C_q^* x prod_{e in E} C_{t_e}^* with R(T) = Z[q^{+/-1}, t_e^{+/-1}] and A_T = K(Rep(T))",
+        "Diagonal T-action on products of stacks and twisted determinant line L_{v_1, v_2}^{int} = det(U) (x) det(B)^{-1}[r - s]"
+      ],
+      "lean_spec": "Paper.Statements.Sec1.Thm_1_1_Spec",
+      "lean_proof": "Paper.Proofs.Sec1.thm_1_1",
+      "spec_file": "Paper/Statements/Sec1.lean",
+      "proof_file": "Paper/Proofs/Sec1.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main",
+      "status": "stated",
+      "uses": [
+        "thm:3_17"
+      ],
+      "back_translation": "Introduction binary K_0 external Kunneth isomorphism for derived preprojective stacks with diagonal T-action (from Theorem 3.17)."
+    },
+    {
+      "id": "thm:1_2",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "1",
+      "paper_ref": "Theorem 1.2 (thm:intro-incidence-kunneth, L180-L190)",
+      "paper_statement": "For every finite-type test quotient stack W = [W / G'], external product induces an equivalence of A_T-modules K_T(Z_v^{Q^l}) (x)_{A_T}^L K_T(W) -> K_T(Z_v^{Q^l} x W) with diagonal T-action.",
+      "standing_assumptions": [
+        "Q = (I, E) is a finite quiver permitting self-loops and multiple parallel arrows",
+        "Full coefficient torus T = C_q^* x prod_{e in E} C_{t_e}^* with R(T) = Z[q^{+/-1}, t_e^{+/-1}] and A_T = K(Rep(T))",
+        "Diagonal T-action on products of stacks and twisted determinant line L_{v_1, v_2}^{int} = det(U) (x) det(B)^{-1}[r - s]"
+      ],
+      "lean_spec": "Paper.Statements.Sec1.Thm_1_2_Spec",
+      "lean_proof": "Paper.Proofs.Sec1.thm_1_2",
+      "spec_file": "Paper/Statements/Sec1.lean",
+      "proof_file": "Paper/Proofs/Sec1.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main",
+      "status": "stated",
+      "uses": [
+        "thm:3_16"
+      ],
+      "back_translation": "Introduction universal spectrum Kunneth equivalence for the classical incidence stack Z_v^{Q^l} against every finite-type test quotient stack W (from Theorem 3.16)."
+    },
+    {
+      "id": "ex:1_3",
+      "kind": "example",
+      "tier": "core",
+      "section": "1",
+      "paper_ref": "Example 1.3 (ex:counterexample, L212-L249)",
+      "paper_statement": "Single-cut symmetric potential counterexample (3-loop quiver W' = p(y^2 - x^3 + x), U = E \\ {O}): every external-product sum in K_0(U) (x)_Z K_0(U) -> K_0(U x U) has fibre-constant determinant on {a} x U, whereas O(Delta_U)|_{{a} x U} = O_U(a), so when a - b has infinite order in E(C) no positive multiple m[O(Delta_U)] lies in the external-product image.",
+      "standing_assumptions": [
+        "Q = (I, E) is a finite quiver permitting self-loops and multiple parallel arrows",
+        "Full coefficient torus T = C_q^* x prod_{e in E} C_{t_e}^* with R(T) = Z[q^{+/-1}, t_e^{+/-1}] and A_T = K(Rep(T))",
+        "Diagonal T-action on products of stacks and twisted determinant line L_{v_1, v_2}^{int} = det(U) (x) det(B)^{-1}[r - s]"
+      ],
+      "lean_spec": "Paper.Statements.Sec1.Ex_1_3_Spec",
+      "lean_proof": "Paper.Proofs.Sec1.ex_1_3",
+      "spec_file": "Paper/Statements/Sec1.lean",
+      "proof_file": "Paper/Proofs/Sec1.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main",
+      "status": "stated",
+      "uses": [
+        "defn:2_2"
+      ],
+      "back_translation": "Three-loop potential W_prime = p(y^2 - x^3 + x) cuts out y^2 = x^3 - x over domains, every class in the external-product subgroup of K_0(U x U) has fibre-constant determinant, and infinite-order [O_U(a)] - [O_U(b)] excludes all nonzero integer multiples of [O(Delta_U)] from the external-product image."
+    },
+    {
+      "id": "thm:1_4",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "1",
+      "paper_ref": "Theorem 1.4 (thm:intro-cat-slope, L272-L290)",
+      "paper_statement": "For any catty-corner curve mu : R -> R^I, D^b Coh_T(Y_v^{Q_bar}) admits a semiorthogonal decomposition by iterated twisted Hall images of external windows ordered by decreasing energy E(v_bullet, t_bullet).",
+      "standing_assumptions": [
+        "Q = (I, E) is a finite quiver permitting self-loops and multiple parallel arrows",
+        "Full coefficient torus T = C_q^* x prod_{e in E} C_{t_e}^* with R(T) = Z[q^{+/-1}, t_e^{+/-1}] and A_T = K(Rep(T))",
+        "Diagonal T-action on products of stacks and twisted determinant line L_{v_1, v_2}^{int} = det(U) (x) det(B)^{-1}[r - s]"
+      ],
+      "lean_spec": "Paper.Statements.Sec1.Thm_1_4_Spec",
+      "lean_proof": "Paper.Proofs.Sec1.thm_1_4",
+      "spec_file": "Paper/Statements/Sec1.lean",
+      "proof_file": "Paper/Proofs/Sec1.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main",
+      "status": "stated",
+      "uses": [
+        "thm:4_12"
+      ],
+      "back_translation": "Introduction catty-corner semiorthogonal decomposition centre shift, non-negative filtration energy, and central-degree parameter uniqueness for D^b Coh_T(Y_v^{Q_bar}) (from Theorem 4.12)."
+    },
+    {
+      "id": "thm:1_5",
+      "kind": "theorem",
+      "tier": "main",
+      "section": "1",
+      "paper_ref": "Theorem 1.5 (thm:intro-int-fact, L302-L310)",
+      "paper_statement": "Iterated twisted Hall multiplication *_{int} induces an R(T)-module isomorphism bigotimes^->_{t in R} B_{mu(t)}^{win} -> A_Q^{+, twist} ordered by increasing t.",
+      "standing_assumptions": [
+        "Q = (I, E) is a finite quiver permitting self-loops and multiple parallel arrows",
+        "Full coefficient torus T = C_q^* x prod_{e in E} C_{t_e}^* with R(T) = Z[q^{+/-1}, t_e^{+/-1}] and A_T = K(Rep(T))",
+        "Diagonal T-action on products of stacks and twisted determinant line L_{v_1, v_2}^{int} = det(U) (x) det(B)^{-1}[r - s]"
+      ],
+      "lean_spec": "Paper.Statements.Sec1.Thm_1_5_Spec",
+      "lean_proof": "Paper.Proofs.Sec1.thm_1_5",
+      "spec_file": "Paper/Statements/Sec1.lean",
+      "proof_file": "Paper/Proofs/Sec1.lean",
+      "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main",
+      "status": "stated",
+      "uses": [
+        "thm:4_14"
+      ],
+      "back_translation": "Introduction integral ordered twisted Hall slope factorization isomorphism over R(T) along any continuous catty-corner curve mu (from Theorem 4.14)."
+    }
+  ]
+}
