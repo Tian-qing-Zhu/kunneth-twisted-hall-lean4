@@ -430,7 +430,7 @@ theorem prop_4_3 : Prop_4_3_Spec := by
                 by_cases hEq : lam idx = M
                 · have hMem : idx ∈ Finset.univ.filter (fun x => lam x = M) :=
                     Finset.mem_filter.mpr ⟨Finset.mem_univ _, hEq⟩
-                  rw [if_pos hEq, if_pos hMem]; ring
+                  rw [if_pos hEq, if_pos hMem, hEq]; ring
                 · have hNotMem : idx ∉ Finset.univ.filter (fun x => lam x = M) :=
                     fun h => hEq (Finset.mem_filter.mp h).2
                   rw [if_neg hEq, if_neg hNotMem]; ring
@@ -1377,9 +1377,11 @@ private lemma cattyCoordEnergy_supporting_plane {Q : FiniteMultiQuiver} {mu : �
       have h_mb : mid < b := by dsimp [mid]; linarith
       have h_cont_g : Continuous (fun s : ℝ => mu b i - mu s i) :=
         continuous_const.sub (hmu.continuous_coord i)
-      have h_split := (intervalIntegral.integral_add_adjacent_intervals
-        (h_cont_g.intervalIntegrable a mid)
-        (h_cont_g.intervalIntegrable mid b)).symm
+      have h_split : (∫ s in a..b, (mu b i - mu s i)) =
+          (∫ s in a..mid, (mu b i - mu s i)) + (∫ s in mid..b, (mu b i - mu s i)) :=
+        (intervalIntegral.integral_add_adjacent_intervals
+          (h_cont_g.intervalIntegrable a mid)
+          (h_cont_g.intervalIntegrable mid b)).symm
       rw [h_split]
       have h_right_nonneg : 0 ≤ ∫ s in mid..b, (mu b i - mu s i) := by
         refine intervalIntegral.integral_nonneg (le_of_lt h_mb) fun s hs => ?_
@@ -1391,13 +1393,14 @@ private lemma cattyCoordEnergy_supporting_plane {Q : FiniteMultiQuiver} {mu : �
           dsimp [cPos]
           have hlt := hmu.strictMono_coord i h_mb
           linarith
-        have h_mono := intervalIntegral.integral_mono_on (le_of_lt h_am)
-          (continuous_const.intervalIntegrable a mid)
-          (h_cont_g.intervalIntegrable a mid)
-          (fun s hs => by
-            dsimp [cPos]
-            have hle : mu s i ≤ mu mid i := (hmu.strictMono_coord i).monotone hs.2
-            linarith)
+        have h_mono : (∫ _ in a..mid, cPos) ≤ ∫ s in a..mid, (mu b i - mu s i) :=
+          intervalIntegral.integral_mono_on (le_of_lt h_am)
+            (continuous_const.intervalIntegrable a mid)
+            (h_cont_g.intervalIntegrable a mid)
+            (fun s hs => by
+              dsimp [cPos]
+              have hle : mu s i ≤ mu mid i := (hmu.strictMono_coord i).monotone hs.2
+              linarith)
         have h_c_int : (∫ _ in a..mid, cPos) = (mid - a) * cPos := by
           simp [intervalIntegral.integral_const, smul_eq_mul]
         rw [h_c_int] at h_mono
@@ -1417,9 +1420,11 @@ private lemma cattyCoordEnergy_supporting_plane {Q : FiniteMultiQuiver} {mu : �
           ext s; ring
         rw [← h_neg, h_eq_fn]
       rw [h_flip]
-      have h_split := (intervalIntegral.integral_add_adjacent_intervals
-        (h_cont_h.intervalIntegrable b mid)
-        (h_cont_h.intervalIntegrable mid a)).symm
+      have h_split : (∫ s in b..a, (mu s i - mu b i)) =
+          (∫ s in b..mid, (mu s i - mu b i)) + (∫ s in mid..a, (mu s i - mu b i)) :=
+        (intervalIntegral.integral_add_adjacent_intervals
+          (h_cont_h.intervalIntegrable b mid)
+          (h_cont_h.intervalIntegrable mid a)).symm
       rw [h_split]
       have h_left_nonneg : 0 ≤ ∫ s in b..mid, (mu s i - mu b i) := by
         refine intervalIntegral.integral_nonneg (le_of_lt h_bm) fun s hs => ?_
@@ -1431,13 +1436,14 @@ private lemma cattyCoordEnergy_supporting_plane {Q : FiniteMultiQuiver} {mu : �
           dsimp [cPos]
           have hlt := hmu.strictMono_coord i h_bm
           linarith
-        have h_mono := intervalIntegral.integral_mono_on (le_of_lt h_ma)
-          (continuous_const.intervalIntegrable mid a)
-          (h_cont_h.intervalIntegrable mid a)
-          (fun s hs => by
-            dsimp [cPos]
-            have hle : mu mid i ≤ mu s i := (hmu.strictMono_coord i).monotone hs.1
-            linarith)
+        have h_mono : (∫ _ in mid..a, cPos) ≤ ∫ s in mid..a, (mu s i - mu b i) :=
+          intervalIntegral.integral_mono_on (le_of_lt h_ma)
+            (continuous_const.intervalIntegrable mid a)
+            (h_cont_h.intervalIntegrable mid a)
+            (fun s hs => by
+              dsimp [cPos]
+              have hle : mu mid i ≤ mu s i := (hmu.strictMono_coord i).monotone hs.1
+              linarith)
         have h_c_int : (∫ _ in mid..a, cPos) = (a - mid) * cPos := by
           simp [intervalIntegral.integral_const, smul_eq_mul]
         rw [h_c_int] at h_mono
@@ -1888,8 +1894,8 @@ theorem lem_4_9 : Lem_4_9_Spec := by
     have h_choose_spec :
         InCattyCell Q mu PD.carrier (labelOf w) (intToRealWeight w) :=
       Classical.choose_spec ((h_4_7 Q v mu hmu).2 PD (intToRealWeight w)).exists
-    have h_uniq := ((h_4_7 Q v mu hmu).2 PD (intToRealWeight w)).unique
-    have h_eq : labelOf w = lam := h_uniq h_choose_spec hwCell
+    have h_eq : labelOf w = lam :=
+      ((h_4_7 Q v mu hmu).2 PD (intToRealWeight w)).unique h_choose_spec hwCell
     exact Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨w, hw_in_box, h_eq⟩)
   exact (Finset.finite_toSet (latticeBox.image labelOf)).subset h_sub
 

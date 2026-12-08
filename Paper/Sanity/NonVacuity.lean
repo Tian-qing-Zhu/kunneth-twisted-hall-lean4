@@ -28,7 +28,7 @@ namespace Paper.Sanity
     - edge `0`: self-loop `false → false`,
     - edges `1, 2`: two parallel arrows `false → true`,
     - edge `3`: reverse arrow `true → false`. -/
-def twoVertexMultiLoopQuiver : FiniteMultiQuiver where
+abbrev twoVertexMultiLoopQuiver : FiniteMultiQuiver where
   V := Bool
   E := Fin 4
   src := fun e => if e.val = 3 then true else false
@@ -54,8 +54,8 @@ def sampleJordanDatum : Defn35RefinedJordanDatum twoVertexMultiLoopQuiver sample
     else
       ⟨[], by intro p hp; cases hp⟩
   row_sum := by
-    intro (b : Bool)
-    cases b <;> decide
+    intro b
+    cases b <;> simp [sampleDimVec, YoungPartition.size, Fin.sum_univ_two]
   col_nonempty := by
     intro r
     fin_cases r
@@ -252,9 +252,9 @@ theorem nonvacuity_sec3_kunneth_and_jordan :
     ThomasonEquivariantKTheoryLiterature twoVertexMultiLoopQuiver sampleTwistedPkg ∧
     LurieConnectiveTensorLiterature := by
   refine ⟨?_, ?_, ?_, ?_, sample_thomason, sample_lurie⟩
-  · decide
-  · decide
-  · decide
+  · simp [Defn35RefinedJordanDatum.colSize, sampleJordanDatum, YoungPartition.size, Fintype.sum_bool]
+  · simp [Defn35RefinedJordanDatum.colSize, sampleJordanDatum, YoungPartition.size, Fintype.sum_bool]
+  · rfl
   · refine ⟨⟨fun r => (r.val : ℚ), ?_⟩⟩
     intro r1 r2 h
     apply Fin.ext
