@@ -254,7 +254,7 @@
       "spec_file": "Paper/Statements/Sec2.lean",
       "proof_file": "Paper/Proofs/Sec2.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec2_transfer",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:2_2",
         "defn:2_3",
@@ -279,7 +279,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:3_1",
         "ext:thomason_equivariant"
@@ -302,7 +302,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "ext:lurie_connective"
       ],
@@ -324,7 +324,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:2_2"
       ],
@@ -346,7 +346,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:3_5"
       ],
@@ -368,7 +368,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:3_5",
         "lem:3_6"
@@ -391,7 +391,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:3_5"
       ],
@@ -413,7 +413,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:3_5",
         "lem:3_8"
@@ -436,7 +436,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:3_5"
       ],
@@ -458,7 +458,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:3_1",
         "defn:3_5",
@@ -482,7 +482,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:3_5",
         "prop:3_11"
@@ -505,7 +505,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "ext:barwick_quillen_bgt"
       ],
@@ -527,7 +527,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:3_1",
         "ext:barwick_quillen_bgt"
@@ -550,7 +550,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:3_1",
         "defn:3_5",
@@ -579,7 +579,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:3_1",
         "lem:3_2",
@@ -604,7 +604,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:2_1",
         "defn:2_2",
@@ -632,7 +632,7 @@
       "spec_file": "Paper/Statements/Sec3.lean",
       "proof_file": "Paper/Proofs/Sec3.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec3_kunneth_and_jordan",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "lem:3_3",
         "thm:3_16",
@@ -657,7 +657,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:4_1",
         "ext:pt_quasi_bps_sod"
@@ -680,7 +680,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:2_3",
         "defn:4_1"
@@ -703,7 +703,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:2_3",
         "ext:pt_quasi_bps_sod"
@@ -726,7 +726,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:2_1",
         "defn:4_1",
@@ -753,7 +753,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:2_1",
         "defn:4_1"
@@ -776,7 +776,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:4_1"
       ],
@@ -798,7 +798,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "lem:4_7"
       ],
@@ -820,7 +820,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "lem:4_7"
       ],
@@ -842,7 +842,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "lem:4_7"
       ],
@@ -864,7 +864,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "lem:4_7",
         "lem:4_8",
@@ -890,7 +890,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:2_1",
         "defn:2_3",
@@ -916,7 +916,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:4_1",
         "cor:3_18",
@@ -942,7 +942,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:2_1",
         "defn:4_1",
@@ -970,7 +970,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:2_1",
         "ext:vv_pad_negut_shuffle"
@@ -993,7 +993,7 @@
       "spec_file": "Paper/Statements/Sec4.lean",
       "proof_file": "Paper/Proofs/Sec4.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec4_slope_and_bicharacter",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:4_1",
         "lem:4_2",
@@ -1021,7 +1021,7 @@
       "spec_file": "Paper/Statements/Sec1.lean",
       "proof_file": "Paper/Proofs/Sec1.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "thm:3_17"
       ],
@@ -1044,7 +1044,7 @@
       "spec_file": "Paper/Statements/Sec1.lean",
       "proof_file": "Paper/Proofs/Sec1.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "thm:3_16"
       ],
@@ -1067,7 +1067,7 @@
       "spec_file": "Paper/Statements/Sec1.lean",
       "proof_file": "Paper/Proofs/Sec1.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "defn:2_2"
       ],
@@ -1090,7 +1090,7 @@
       "spec_file": "Paper/Statements/Sec1.lean",
       "proof_file": "Paper/Proofs/Sec1.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "thm:4_12"
       ],
@@ -1113,7 +1113,7 @@
       "spec_file": "Paper/Statements/Sec1.lean",
       "proof_file": "Paper/Proofs/Sec1.lean",
       "nonvacuity_decl": "Paper.Sanity.nonvacuity_sec1_main",
-      "status": "stated",
+      "status": "proved",
       "uses": [
         "thm:4_14"
       ],
