@@ -1414,8 +1414,8 @@ private lemma cattyCoordEnergy_supporting_plane {Q : FiniteMultiQuiver} {mu : �
         (hmu.continuous_coord i).sub continuous_const
       have h_flip : (∫ s in a..b, (mu b i - mu s i)) = ∫ s in b..a, (mu s i - mu b i) := by
         rw [intervalIntegral.integral_symm b a]
-        have h_neg := intervalIntegral.integral_neg (a := b) (b := a)
-          (f := fun s : ℝ => mu b i - mu s i)
+        have h_neg : (∫ s in b..a, -(mu b i - mu s i)) = - ∫ s in b..a, (mu b i - mu s i) :=
+          intervalIntegral.integral_neg
         have h_eq_fn : (fun s : ℝ => -(mu b i - mu s i)) = (fun s : ℝ => mu s i - mu b i) := by
           ext s; ring
         rw [← h_neg, h_eq_fn]

@@ -252,8 +252,8 @@ theorem nonvacuity_sec3_kunneth_and_jordan :
     ThomasonEquivariantKTheoryLiterature twoVertexMultiLoopQuiver sampleTwistedPkg ∧
     LurieConnectiveTensorLiterature := by
   refine ⟨?_, ?_, ?_, ?_, sample_thomason, sample_lurie⟩
-  · simp [Defn35RefinedJordanDatum.colSize, sampleJordanDatum, YoungPartition.size, Fintype.sum_bool]
-  · simp [Defn35RefinedJordanDatum.colSize, sampleJordanDatum, YoungPartition.size, Fintype.sum_bool]
+  · simp [Defn35RefinedJordanDatum.colSize, sampleJordanDatum, YoungPartition.size]
+  · simp [Defn35RefinedJordanDatum.colSize, sampleJordanDatum, YoungPartition.size]
   · rfl
   · refine ⟨⟨fun r => (r.val : ℚ), ?_⟩⟩
     intro r1 r2 h
