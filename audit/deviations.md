@@ -30,3 +30,11 @@ This document records manuscript errata uncovered during the clean-context audit
 
 - Derived Artin stacks over $BT$, 2-periodic graded dg-categories $\MF_T^{\mathrm{gr}}(\mathcal{X}_{\mathbf{v}}^{\widetilde{Q}}, f_W)$, and connective algebraic $K$-theory spectra $\mathbf{K}_T(-)$ over $A_T = K(\Rep(T))$ are outside Mathlib4 `v4.36.0`.
 - Following **v2 Modification D**, stack/spectrum functoriality and cited external literature results (`[Bar15]`, `[Qui73]`, `[BGT13/14]`, `[Tho87]`, `[Lur17]`, `[Isik13]`, `[Hir17]`, `[Pre11]`, `[BZNP17]`, `[PT24/25/26]`, `[HLS20]`, `[BP26]`, `[VV22]`, `[Pad24]`, `[Neg23/23-2]`) are isolated into `TwistedPreprojectivePackage` and 6 explicit `Prop`-valued structures in `Paper/ExternalHypotheses.lean` (**zero bare `axiom`s**), while 100% of the paper's quiver, matrix-trace, polynomial root-ordering, Jordan intertwiner, Jacobson-radical weight-jump, polytope superlevel, strictly-convex catty-corner energy, determinant-shift, Demazure-character, Picard-obstruction, and non-symmetric bicharacter arguments are proved constructively over Mathlib4 types.
+
+## RFC Amendment — `lem:4_4` (2026-12-08 10:04 UTC)
+
+- **Approver:** Gate 5 Kernel Elaboration RFC
+- **Reason / Blocking Evidence:** Lean 4.36 omega treats def dimAdd as opaque in Fin (dimAdd v1 v2 idx.1) bound on Paper/Statements/Sec4.lean:42; also silence unused binder linter on Paper/Statements/Sec3.lean:412-413.
+- **Statement/Definition Diff:** Paper/Statements/Sec4.lean:32 def dimAdd -> abbrev dimAdd and explicit idx.2.isLt unfolding on L42; Paper/Statements/Sec3.lean:412-413 (H : RGrp) -> (_H : RGrp)
+- **Downstream Blast Radius:** `cor:4_16`, `prop:4_5`, `thm:1_5`, `thm:4_14`
+- **Nodes Invalidated to `stale`:** `lem:4_4`, `cor:4_16`, `prop:4_5`, `thm:1_5`, `thm:4_14`

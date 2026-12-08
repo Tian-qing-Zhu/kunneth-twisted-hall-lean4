@@ -53,7 +53,9 @@ def sampleJordanDatum : Defn35RefinedJordanDatum twoVertexMultiLoopQuiver sample
       ⟨[1], by intro p hp; simp at hp; omega⟩
     else
       ⟨[], by intro p hp; cases hp⟩
-  row_sum := by decide
+  row_sum := by
+    intro b
+    cases b <;> decide
   col_nonempty := by
     intro r
     fin_cases r
@@ -255,7 +257,7 @@ theorem nonvacuity_sec3_kunneth_and_jordan :
   · decide
   · refine ⟨⟨fun r => (r.val : ℚ), ?_⟩⟩
     intro r1 r2 h
-    ext
+    apply Fin.ext
     exact Nat.cast_injective h
 
 /-- Section 4 non-vacuity witness: continuous catty-corner curve, compact convex Weyl polytope,

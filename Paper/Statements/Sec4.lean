@@ -29,7 +29,7 @@ def intToRealWeight {Q : FiniteMultiQuiver} {v : DimVec Q}
   fun idx => (w idx : ℝ)
 
 /-- Coordinatewise sum `v_1 + v_2 ∈ ℕ^I` of two dimension vectors. -/
-def dimAdd {Q : FiniteMultiQuiver} (v1 v2 : DimVec Q) : DimVec Q :=
+abbrev dimAdd {Q : FiniteMultiQuiver} (v1 v2 : DimVec Q) : DimVec Q :=
   fun i => v1 i + v2 i
 
 /-- Direct-sum gauge weight `χ_1 ⊕ χ_2 ∈ M(v_1 + v_2)_ℝ` across Levi blocks `(v_1, v_2)`. -/
@@ -39,7 +39,7 @@ def blockDirectSumWeight {Q : FiniteMultiQuiver} {v1 v2 : DimVec Q}
     if h : idx.2.val < v1 idx.1 then
       chi1 ⟨idx.1, ⟨idx.2.val, h⟩⟩
     else
-      chi2 ⟨idx.1, ⟨idx.2.val - v1 idx.1, by omega⟩⟩
+      chi2 ⟨idx.1, ⟨idx.2.val - v1 idx.1, by have h2 := idx.2.isLt; dsimp [dimAdd] at h2; omega⟩⟩
 
 /-- Cross-block arrow root `β_{i, a}^{(1)} - β_{j, b}^{(2)} ∈ 𝒰` for `e : i → j` (`§4.2`, L1751). -/
 def crossArrowWeightU {Q : FiniteMultiQuiver} {v1 v2 : DimVec Q}

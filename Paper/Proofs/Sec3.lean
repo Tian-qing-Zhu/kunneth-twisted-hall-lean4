@@ -61,8 +61,7 @@ theorem lem_3_2 : Lem_3_2_Spec := by
         intro _hm
         simpa using hF0
       | succ m ih =>
-        intro hm
-        intro W
+        intro hm W
         let idx : Fin n := ⟨m, Nat.lt_of_succ_le hm⟩
         have hPrev : pkg.kappaEquiv (F idx.castSucc) W :=
           ih (Nat.le_of_succ_le hm) W
@@ -94,16 +93,13 @@ theorem lem_3_3 : Lem_3_3_Spec := by
       rw [← hExact]
       exact LinearMap.mem_range_self f y
     exact LinearMap.mem_ker.mp hy
+  have h_comp_zero : gTen.comp fTen = 0 := by
+    refine TensorProduct.ext' fun y n => ?_
+    simp [fTen, gTen, h_gf_zero y]
   have h_range_le_ker : I_sub ≤ LinearMap.ker gTen := by
     rintro _ ⟨w, rfl⟩
     rw [LinearMap.mem_ker]
-    refine TensorProduct.induction_on w ?_ ?_ ?_
-    · simp [fTen, gTen]
-    · intro y n
-      simp [fTen, gTen, h_gf_zero y]
-    · intro u v hu hv
-      simp only [map_add] at hu hv ⊢
-      rw [hu, hv, add_zero]
+    exact LinearMap.congr_fun h_comp_zero w
   -- [PDA Step 2] Forward R0-linear map Φ : ((F0 ⊗ N0) / range(f ⊗ id)) →ₗ (M0 ⊗ N0)
   let toFunMap : ((F0 ⊗[R0] N0) ⧸ I_sub) →ₗ[R0] (M0 ⊗[R0] N0) :=
     Submodule.liftQ I_sub gTen h_range_le_ker
@@ -149,30 +145,23 @@ theorem lem_3_3 : Lem_3_3_Spec := by
   let invFunMap : (M0 ⊗[R0] N0) →ₗ[R0] ((F0 ⊗[R0] N0) ⧸ I_sub) :=
     TensorProduct.lift psiBilinFlip.flip
   -- [PDA Step 4] Verify mutually inverse identities and package LinearEquiv
-  have h_left_inv : ∀ q : (F0 ⊗[R0] N0) ⧸ I_sub, invFunMap (toFunMap q) = q := by
+  have h_left_mkQ :
+      (invFunMap.comp toFunMap).comp (Submodule.mkQ I_sub) = Submodule.mkQ I_sub := by
+    refine TensorProduct.ext' fun x n => ?_
+    change psiN n (g x) = Submodule.Quotient.mk (p := I_sub) (x ⊗ₜ[R0] n)
+    exact h_psiN_apply n x
+  have h_left_comp : invFunMap.comp toFunMap = LinearMap.id := by
+    apply LinearMap.ext
     intro q
     refine Submodule.Quotient.induction_on I_sub q fun w => ?_
-    refine TensorProduct.induction_on w ?_ ?_ ?_
-    · simp [toFunMap, invFunMap]
-    · intro x n
-      change invFunMap (g x ⊗ₜ[R0] n) = Submodule.Quotient.mk (p := I_sub) (x ⊗ₜ[R0] n)
-      change psiN n (g x) = _
-      exact h_psiN_apply n x
-    · intro u v hu hv
-      rw [Submodule.Quotient.mk_add, map_add, map_add, hu, hv]
-  have h_right_inv : ∀ z : M0 ⊗[R0] N0, toFunMap (invFunMap z) = z := by
-    intro z
-    refine TensorProduct.induction_on z ?_ ?_ ?_
-    · simp [toFunMap, invFunMap]
-    · intro m n
-      rcases hSurj m with ⟨x, rfl⟩
-      change toFunMap (psiN n (g x)) = g x ⊗ₜ[R0] n
-      rw [h_psiN_apply n x]
-      rfl
-    · intro u v hu hv
-      rw [map_add, map_add, hu, hv]
-  exact ⟨LinearEquiv.ofLinear toFunMap invFunMap
-    (LinearMap.ext h_right_inv) (LinearMap.ext h_left_inv)⟩
+    exact LinearMap.congr_fun h_left_mkQ w
+  have h_right_comp : toFunMap.comp invFunMap = LinearMap.id := by
+    refine TensorProduct.ext' fun m n => ?_
+    rcases hSurj m with ⟨x, rfl⟩
+    change toFunMap (psiN n (g x)) = g x ⊗ₜ[R0] n
+    rw [h_psiN_apply n x]
+    rfl
+  exact ⟨LinearEquiv.ofLinearMap toFunMap invFunMap h_right_comp h_left_comp⟩
 
 /-! ## §3.3 Two-Cut Dimensional Reduction Example (`ex_3_4`) -/
 
@@ -188,12 +177,13 @@ theorem ex_3_4 : Ex_3_4_Spec := by
     have h1 : Matrix.trace (omega1 * (X1 * Y1)) = Matrix.trace (Y1 * (omega1 * X1)) := by
       rw [← Matrix.mul_assoc, Matrix.trace_mul_comm]
     have h2 : Matrix.trace (omega1 * (Y1 * X1)) = Matrix.trace (Y1 * (X1 * omega1)) := by
-      rw [Matrix.trace_mul_comm (Y1) (X1 * omega1), ← Matrix.mul_assoc]
+      rw [Matrix.trace_mul_comm omega1 (Y1 * X1), Matrix.mul_assoc]
     have h3 : Matrix.trace (omega1 * (X2 * Y2)) = Matrix.trace (Y2 * (omega1 * X2)) := by
       rw [← Matrix.mul_assoc, Matrix.trace_mul_comm]
     have h4 : Matrix.trace (omega2 * (Y2 * X2)) = Matrix.trace (Y2 * (X2 * omega2)) := by
-      rw [Matrix.trace_mul_comm (Y2) (X2 * omega2), ← Matrix.mul_assoc]
-    simp only [mul_add, mul_sub, Matrix.trace_add, Matrix.trace_sub, h1, h2, h3, h4]
+      rw [Matrix.trace_mul_comm omega2 (Y2 * X2), Matrix.mul_assoc]
+    simp only [mul_add, mul_sub, Matrix.mul_add, Matrix.mul_sub,
+      Matrix.trace_add, Matrix.trace_sub, h1, h2, h3, h4]
     ring
   -- [PDA Step 2] Vanishing on the ω-cut moment locus and Y-cut incidence locus
   have h_omega_cut :
@@ -272,7 +262,8 @@ theorem lem_3_6 : Lem_3_6_Spec := by
     intro r
     rcases tau.col_nonempty r with ⟨i, hi⟩
     have h_le : (tau.blocks i r).size ≤ tau.colSize r :=
-      Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
+      Finset.single_le_sum (f := fun j : Q.V => (tau.blocks j r).size)
+        (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
     omega
   -- [PDA Step 2] Parabolic Lie algebra decomposition dim g_v = dim l_τ + 2 dim n_τ
   have h_lie_decomp : ambientLieDim Q v = jordanLeviDim tau + 2 * jordanParabolicNilDim tau := by
@@ -400,6 +391,12 @@ theorem prop_3_7 : Prop_3_7_Spec := by
 
 /-! ## §3.5 Vector-Bundle Structure on Incidence Strata (`lem_3_8`, `lem_3_9`) -/
 
+/-- Pointwise formula for a single application of `jordanShift R n` (`Lemma 3.8`). -/
+private lemma jordanShift_apply {R : Type} [CommRing R] (n : ℕ)
+    (v : Fin n → R) (k : Fin n) :
+    jordanShift R n v k = if hk : 0 < k.val then v ⟨k.val - 1, by omega⟩ else 0 :=
+  rfl
+
 /-- Explicit `m`-fold iteration formula for `jordanShift R n` (`Lemma 3.8`). -/
 private lemma jordanShift_iterate_apply {R : Type} [CommRing R] (n m : ℕ)
     (v : Fin n → R) (k : Fin n) :
@@ -409,17 +406,15 @@ private lemma jordanShift_iterate_apply {R : Type} [CommRing R] (n m : ℕ)
   | zero =>
     simp
   | succ m ih =>
-    rw [Function.iterate_succ_apply']
-    unfold jordanShift
-    simp only [LinearMap.coe_mk, AddHom.coe_mk]
+    rw [Function.iterate_succ_apply', jordanShift_apply]
     by_cases hk0 : 0 < k.val
     · rw [dif_pos hk0, ih v ⟨k.val - 1, by omega⟩]
       by_cases hmk : m + 1 ≤ k.val
       · have hmk' : m ≤ k.val - 1 := by omega
         rw [dif_pos hmk', dif_pos hmk]
-        congr 1
-        ext
-        simp
+        apply congrArg v
+        apply Fin.ext
+        dsimp
         omega
       · have hmk' : ¬ (m ≤ k.val - 1) := by omega
         rw [dif_neg hmk', dif_neg hmk]
@@ -475,7 +470,9 @@ theorem lem_3_8 : Lem_3_8_Spec := by
         rawFromCoeffs c ∈ JordanIntertwiner R a b := by
       intro c
       change (rawFromCoeffs c).comp (jordanShift R a) = (jordanShift R b).comp (rawFromCoeffs c)
-      ext x q
+      apply LinearMap.ext
+      intro x
+      funext q
       simp only [LinearMap.comp_apply, rawFromCoeffs, jordanShift, LinearMap.coe_mk, AddHom.coe_mk]
       by_cases hq : 0 < q.val
       · rw [dif_pos hq]
@@ -484,9 +481,10 @@ theorem lem_3_8 : Lem_3_8_Spec := by
         · have h2 : b - min a b + t.val ≤ q.val := by omega
           have h3 : 0 < q.val - (b - min a b + t.val) := by omega
           rw [dif_pos h2, dif_pos h3, dif_pos h1]
-          congr 2
-          ext
-          simp
+          congr 1
+          apply congrArg x
+          apply Fin.ext
+          dsimp
           omega
         · rw [dif_neg h1]
           by_cases h2 : b - min a b + t.val ≤ q.val
@@ -502,17 +500,41 @@ theorem lem_3_8 : Lem_3_8_Spec := by
     let fromCoeffs : (Fin (min a b) → R) →ₗ[R] JordanIntertwiner R a b :=
       { toFun := fun c => ⟨rawFromCoeffs c, h_raw_mem c⟩
         map_add' := fun c1 c2 => by
-          ext x q
-          simp only [Submodule.coe_add, LinearMap.add_apply, rawFromCoeffs, LinearMap.coe_mk,
-            AddHom.coe_mk, Pi.add_apply, ← Finset.sum_add_distrib]
+          apply Subtype.ext
+          apply LinearMap.ext
+          intro x
+          funext q
+          change (∑ t : Fin (min a b),
+            if h : b - min a b + t.val ≤ q.val then
+              (c1 t + c2 t) * x ⟨q.val - (b - min a b + t.val), by have := q.isLt; omega⟩
+            else 0) =
+            (∑ t : Fin (min a b),
+              if h : b - min a b + t.val ≤ q.val then
+                c1 t * x ⟨q.val - (b - min a b + t.val), by have := q.isLt; omega⟩
+              else 0) +
+            (∑ t : Fin (min a b),
+              if h : b - min a b + t.val ≤ q.val then
+                c2 t * x ⟨q.val - (b - min a b + t.val), by have := q.isLt; omega⟩
+              else 0)
+          rw [← Finset.sum_add_distrib]
           refine Finset.sum_congr rfl fun t _ => ?_
           by_cases h : b - min a b + t.val ≤ q.val
           · simp [h, add_mul]
           · simp [h]
         map_smul' := fun r c => by
-          ext x q
-          simp only [SetLike.val_smul, LinearMap.smul_apply, rawFromCoeffs, LinearMap.coe_mk,
-            AddHom.coe_mk, Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+          apply Subtype.ext
+          apply LinearMap.ext
+          intro x
+          funext q
+          change (∑ t : Fin (min a b),
+            if h : b - min a b + t.val ≤ q.val then
+              (r * c t) * x ⟨q.val - (b - min a b + t.val), by have := q.isLt; omega⟩
+            else 0) =
+            r * (∑ t : Fin (min a b),
+              if h : b - min a b + t.val ≤ q.val then
+                c t * x ⟨q.val - (b - min a b + t.val), by have := q.isLt; omega⟩
+              else 0)
+          rw [Finset.mul_sum]
           refine Finset.sum_congr rfl fun t _ => ?_
           by_cases h : b - min a b + t.val ≤ q.val
           · simp [h, mul_assoc]
@@ -544,10 +566,11 @@ theorem lem_3_8 : Lem_3_8_Spec := by
       let psi : JordanIntertwiner R a b := fromCoeffs (toCoeffs phi)
       by_cases ha0 : a = 0
       · subst ha0
-        ext x q
-        have hx0 : x = 0 := by ext p; exact Fin.elim0 p
+        apply Subtype.ext
+        apply LinearMap.ext
+        intro x
+        have hx0 : x = 0 := by funext p; exact Fin.elim0 p
         rw [hx0, map_zero, map_zero]
-        rfl
       · let e0 : Fin a → R := fun p => if p.val = 0 then 1 else 0
         have h_e0_kill : (jordanShift R a)^[a] e0 = 0 := by
           ext p
@@ -588,9 +611,9 @@ theorem lem_3_8 : Lem_3_8_Spec := by
                 simp [e0, hsub0]
               rw [he0, mul_one]
               change phi.1 e0 ⟨b - min a b + t0.val, _⟩ = phi.1 e0 q
-              congr 1
-              ext
-              simp [t0]
+              apply congrArg (phi.1 e0)
+              apply Fin.ext
+              dsimp [t0]
               omega
             · intro t _ ht
               by_cases hle : b - min a b + t.val ≤ q.val
@@ -628,16 +651,16 @@ theorem lem_3_8 : Lem_3_8_Spec := by
           dsimp [basisVec]
           rw [intertwiner_comm_iterate psi m.val e0,
               intertwiner_comm_iterate phi m.val e0, h_psi_eq_e0]
-        ext x q
+        apply Subtype.ext
+        apply LinearMap.ext
+        intro x
         have hx_decomp : x = ∑ m : Fin a, x m • basisVec m := by
-          ext p
+          funext p
           simp [Finset.sum_apply, h_basis_eq]
-        have h_both : psi.1 x = phi.1 x := by
-          rw [hx_decomp, map_sum, map_sum]
-          refine Finset.sum_congr rfl fun m _ => ?_
-          rw [map_smul, map_smul, h_psi_basis m]
-        exact congrFun h_both q
-    exact ⟨LinearEquiv.ofLinear toCoeffs fromCoeffs
+        rw [hx_decomp, map_sum, map_sum]
+        refine Finset.sum_congr rfl fun m _ => ?_
+        rw [map_smul, map_smul, h_psi_basis m]
+    exact ⟨LinearEquiv.ofLinearMap toCoeffs fromCoeffs
       (LinearMap.ext h_right) (LinearMap.ext h_left)⟩
   -- [PDA Step 2] Deduce finrank sum over partition block pairs = jordanPairMinSum
   have h_finrank :
@@ -728,6 +751,7 @@ theorem lem_3_10 : Lem_3_10_Spec := by
     simp
   have h_surj : Function.Surjective phi := by
     rintro ⟨⟨a, b⟩, hPoly⟩
+    dsimp [rootMultiplicityPoly] at hPoly
     have h_root_match : ∀ s : Fin K, ∃ r : Fin K, a.1 r = b.1 s := by
       intro s
       have h_ev := congrArg (Polynomial.eval (b.1 s)) hPoly
@@ -748,7 +772,8 @@ theorem lem_3_10 : Lem_3_10_Spec := by
     let sigPerm : Equiv.Perm (Fin K) := (Equiv.ofBijective tau htau_bij).symm
     have h_sig_symm : ∀ s : Fin K, sigPerm.symm s = tau s := fun _ => rfl
     have h_b_eq : permActConf sigPerm a = b := by
-      ext s
+      apply Subtype.ext
+      funext s
       change a.1 (sigPerm.symm s) = b.1 s
       rw [h_sig_symm s, htau s]
     have h_mult_eq : ∀ r0 : Fin K, M (sigPerm r0) = M r0 := by
@@ -820,7 +845,8 @@ theorem prop_3_11 : Prop_3_11_Spec := by
     intro r
     rcases tau.col_nonempty r with ⟨i, hi⟩
     have h_le : (tau.blocks i r).size ≤ tau.colSize r :=
-      Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
+      Finset.single_le_sum (f := fun j : Q.V => (tau.blocks j r).size)
+        (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
     omega
   have h_col_sym : ∀ (sigma : ColumnSymGroup tau) (r : Fin tau.K),
       tau.colSize (sigma.1 r) = tau.colSize r := by
@@ -886,13 +912,13 @@ theorem prop_3_11 : Prop_3_11_Spec := by
       ring
     · rw [if_neg hjk, if_neg hjk]
       by_cases hnext : j.val + 1 = k.val
-      · rw [if_pos hnext, if_pos hnext]
+      · rw [if_pos hnext]
         have hexp : l - 1 - j.val = (l - 1 - k.val) + 1 := by
           have hk_lt : k.val < l := k.isLt
           omega
         rw [hexp, pow_succ]
         ring
-      · rw [if_neg hnext, if_neg hnext]
+      · rw [if_neg hnext]
         ring
   -- [PDA Step 3] Stack isomorphism transfer of universal spectrum Künneth over BT
   have h_stack_iff :
@@ -918,7 +944,19 @@ theorem lem_3_12 : Lem_3_12_Spec := by
       (∀ l k r : ℕ, 1 ≤ r → leviBasisWeight l k < leviBasisWeight l (k + r)) ∧
       (∀ a l k r : ℕ, a < l → leviBasisWeight l k < leviBasisWeight a (k + r)) ∧
       (∀ a l k r : ℕ, l < a → a - l ≤ r → leviBasisWeight l k < leviBasisWeight a (k + r)) := by
-    refine ⟨?_, ?_, ?_⟩ <;> (intro _ _ _ _ ; unfold leviBasisWeight ; try intro _ ; omega)
+    refine ⟨?_, ?_, ?_⟩
+    · intro l k r hr
+      unfold leviBasisWeight
+      push_cast
+      omega
+    · intro a l k r hal
+      unfold leviBasisWeight
+      push_cast
+      omega
+    · intro a l k r hla hsub
+      unfold leviBasisWeight
+      push_cast
+      omega
   -- [PDA Step 2] Nilpotency N^{|Idx|} = 0 of any matrix strictly increasing a finite weight function
   have h_nilpotent :
       ∀ (R : Type) [CommRing R] (Idx : Type) [Fintype Idx] [DecidableEq Idx]
@@ -930,7 +968,7 @@ theorem lem_3_12 : Lem_3_12_Spec := by
     have h_below_card_lt : ∀ i : Idx, (belowSet i).card < Fintype.card Idx := by
       intro i
       have h_sub : belowSet i ⊂ Finset.univ := by
-        rw [Finset.ssubset_iff_subset_not_subset]
+        rw [Finset.ssubset_def]
         refine ⟨Finset.subset_univ _, ?_⟩
         intro h_all
         have hi : i ∈ belowSet i := h_all (Finset.mem_univ i)
@@ -939,7 +977,7 @@ theorem lem_3_12 : Lem_3_12_Spec := by
     have h_below_step : ∀ {k i : Idx}, wt k < wt i → (belowSet k).card < (belowSet i).card := by
       intro k i hki
       refine Finset.card_lt_card ?_
-      rw [Finset.ssubset_iff_subset_not_subset]
+      rw [Finset.ssubset_def]
       refine ⟨?_, ?_⟩
       · intro x hx
         simp only [belowSet, Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
@@ -1032,7 +1070,8 @@ theorem lem_3_12 : Lem_3_12_Spec := by
     intro r
     rcases tau.col_nonempty r with ⟨i, hi⟩
     have hle : (tau.blocks i r).size ≤ tau.colSize r :=
-      Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
+      Finset.single_le_sum (f := fun j : Q.V => (tau.blocks j r).size)
+        (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
     exact ⟨by omega, rfl⟩
   exact ⟨h_wt_jumps, h_nilpotent, h_kron_comm, h_col⟩
 
@@ -1120,41 +1159,30 @@ theorem lem_3_14 : Lem_3_14_Spec := by
         rw [h_inv_single]
         ext j
         change (Finsupp.single i (1 : R0) j) • m = Finsupp.single i m j
-        by_cases hji : j = i
-        · subst hji; simp
-        · simp [Finsupp.single_eq_of_ne (Ne.symm hji)]
-    have h_left : ∀ z : (Irr →₀ R0) ⊗[R0] KW, invFunL (toFunL z) = z := by
-      intro z
-      refine TensorProduct.induction_on z ?_ ?_ ?_
-      · simp
-      · intro f m
-        refine Finsupp.induction f ?_ ?_
-        · simp [toFunL, bilinMap, mapPerF]
-        · intro i r f' _hi _hr ih
-          rw [TensorProduct.add_tmul, map_add, map_add, ih]
-          congr 1
-          have h_to_single :
-              toFunL ((Finsupp.single i r) ⊗ₜ[R0] m) = Finsupp.single i (r • m) := by
-            ext j
-            change (Finsupp.single i r j) • m = Finsupp.single i (r • m) j
-            by_cases hji : j = i
-            · subst hji; simp
-            · simp [Finsupp.single_eq_of_ne (Ne.symm hji)]
-          rw [h_to_single]
-          have h_inv_single :
-              invFunL (Finsupp.single i (r • m)) =
-                (Finsupp.single i (1 : R0)) ⊗ₜ[R0] (r • m) := by
-            simp [invFunL]
-          rw [h_inv_single, ← TensorProduct.smul_tmul]
-          congr 1
+        by_cases hij : i = j <;> simp [Finsupp.single_apply, hij]
+    have h_left_comp : invFunL.comp toFunL = LinearMap.id := by
+      refine TensorProduct.ext' fun f m => ?_
+      simp only [LinearMap.comp_apply, LinearMap.id_apply]
+      refine Finsupp.induction f ?_ ?_
+      · rw [TensorProduct.zero_tmul, map_zero, map_zero]
+      · intro i r f' _hi _hr ih
+        rw [TensorProduct.add_tmul, map_add, map_add, ih]
+        congr 1
+        have h_to_single :
+            toFunL ((Finsupp.single i r) ⊗ₜ[R0] m) = Finsupp.single i (r • m) := by
           ext j
-          by_cases hji : j = i
-          · subst hji; simp
-          · simp [Finsupp.single_eq_of_ne (Ne.symm hji)]
-      · intro u v hu hv
-        rw [map_add, map_add, hu, hv]
-    exact ⟨LinearEquiv.ofLinear toFunL invFunL
-      (LinearMap.ext h_right) (LinearMap.ext h_left)⟩
+          change (Finsupp.single i r j) • m = Finsupp.single i (r • m) j
+          by_cases hij : i = j <;> simp [Finsupp.single_apply, hij]
+        rw [h_to_single]
+        have h_inv_single :
+            invFunL (Finsupp.single i (r • m)) =
+              (Finsupp.single i (1 : R0)) ⊗ₜ[R0] (r • m) := by
+          simp [invFunL]
+        rw [h_inv_single, ← TensorProduct.smul_tmul]
+        congr 1
+        ext j
+        by_cases hij : i = j <;> simp [Finsupp.single_apply, hij]
+    exact ⟨LinearEquiv.ofLinearMap toFunL invFunL (LinearMap.ext h_right) h_left_comp⟩
   exact ⟨h_bh, h_finsupp_tensor⟩
 
 /-- Proof of Paper Proposition 3.15 (`prop:strata-kunneth`, L1431–L1506). -/
@@ -1171,7 +1199,7 @@ theorem prop_3_15 : Prop_3_15_Spec := by
       Defn31UniversalSpectrumKunneth pkg.kappaEquiv (C.confHStack k H) := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro H
       have h_bh_H : Defn31UniversalSpectrumKunneth pkg.kappaEquiv (C.bhStack H) :=
         (h_3_14 Q pkg hBGT).1 (C.bhStack H) (C.bh_isotypic H)

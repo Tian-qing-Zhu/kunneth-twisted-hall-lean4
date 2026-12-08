@@ -22,7 +22,8 @@ theorem lem_2_4 : Lem_2_4_Spec := by
   -- [PDA Step 1] Derived zero-fibre pullback coincidence from potential equality a_α^* f_α = b_α^* f
   have h_zero_fibre : {s : PtS | D.potZ (D.aMap s) = 0} = {s : PtS | D.potX (D.bMap s) = 0} := by
     ext s
-    simp only [Set.mem_setOf_eq, D.pot_pullback_eq s]
+    change (D.potZ (D.aMap s) = 0) ↔ (D.potX (D.bMap s) = 0)
+    rw [D.pot_pullback_eq s]
   -- [PDA Step 2] Transfer of smooth window containment to critical prewindows and perfect subwindows
   have h_contain :
       D.hallSmooth '' W_alpha ⊆ A_target →

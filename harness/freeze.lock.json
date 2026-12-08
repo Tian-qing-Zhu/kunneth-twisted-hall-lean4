@@ -1,15 +1,15 @@
 {
-  "freeze_version": 1,
-  "frozen_at_utc": "2026-12-08T09:31:53.540709+00:00",
-  "note": "Gate 3 Sign-Off Freeze",
+  "freeze_version": 2,
+  "frozen_at_utc": "2026-12-08T10:04:48.997811+00:00",
+  "note": "RFC Amendment on lem:4_4 approved by Gate 5 Kernel Elaboration RFC",
   "dag_spec_sha256": "3c90f2147c2bc7d2bd6ec2dfc6b9855b4fa6957725335ec2b834cb439c83fd2f",
   "files": {
     "Paper/Defs.lean": "c9fe4076943d3c911db6968d6e813020d06b83c5e8ac14c40424b65ace4e435a",
     "Paper/ExternalHypotheses.lean": "1bdb766a00cfe551e5764f2e1b4f5b129a416eddc7d38b5e56cc6ab0017afba0",
     "Paper/Statements/Sec1.lean": "4f4d8817f0fffef6a016717b1133d3092d37300a2603f9c7a8819844117c17db",
     "Paper/Statements/Sec2.lean": "9e4dabf6cb00867e3fcd1d3bb98f572edd965b836429625ada5dcaec13c3a582",
-    "Paper/Statements/Sec3.lean": "f7e661677543523157001e45b0797a3c535ceadce1575701b6488bf8362d0614",
-    "Paper/Statements/Sec4.lean": "17c398de4cb7ed6d5f605175eddf644eaafaf24b3ad0e2491bd629cb31c9679b"
+    "Paper/Statements/Sec3.lean": "dafb8652cee9bac58b35a996059a69ba7b4d2444b072a199ea0dc40544997ee3",
+    "Paper/Statements/Sec4.lean": "6c04713c7e62d7515163de892ae2303fe049acdfaaf4069b65c6ae9c909c36ce"
   },
   "lean_ast_fingerprints": {}
 }

@@ -347,7 +347,7 @@ theorem prop_4_3 : Prop_4_3_Spec := by
           weightPairing lam dchi ≤ (1 / (2 : ℝ)) * tripledWindowWidth Q v lam := by
         intro n
         induction n using Nat.strong_induction_on with
-        | h n ih =>
+        | ind n ih =>
           intro lam hcard
           by_cases hn0 : n = 0
           · subst hn0
@@ -823,11 +823,11 @@ theorem lem_4_4 : Lem_4_4_Spec := by
       ring
     unfold blockDirectSumWeight vertexToRealWeight
     by_cases hlt : idx.2.val < v1 idx.1
-    · rw [dif_pos hlt, if_pos hlt, if_pos hlt, h_orient_add]
+    · simp only [hlt, ↓reduceDIte, ↓reduceIte, h_orient_add]
       unfold orientationShift
       simp only [← Finset.sum_sub_distrib, sub_mul]
       linarith
-    · rw [dif_neg hlt, if_neg hlt, if_neg hlt, h_orient_add]
+    · simp only [hlt, ↓reduceDIte, ↓reduceIte, h_orient_add]
       unfold orientationShift
       simp only [← Finset.sum_sub_distrib, sub_mul]
       linarith
@@ -960,9 +960,13 @@ theorem lem_4_4 : Lem_4_4_Spec := by
         have hb : ¬ ((Fin.natAdd (v1 i) b).val < v1 i) := by
           simp [Fin.natAdd]
         rw [dif_neg hb]
-        congr 2
-        ext
-        simp [Fin.natAdd]
+        have hFin :
+            (⟨(Fin.natAdd (v1 i) b).val - v1 i, by
+              have h2 := (Fin.natAdd (v1 i) b).isLt; dsimp [dimAdd] at h2; omega⟩ : Fin (v2 i)) = b := by
+          apply Fin.ext
+          simp [Fin.natAdd]
+        rw [hFin]
+        rfl
     have h_pair_U : ∀ (e : Q.E) (a : Fin (v1 (Q.src e))) (b : Fin (v2 (Q.tgt e))),
         weightPairing lamRot (crossArrowWeightU (v1 := v1) (v2 := v2) e a b) =
           lam1 ⟨Q.src e, a⟩ - lam2 ⟨Q.tgt e, b⟩ := by
@@ -1678,7 +1682,7 @@ theorem lem_4_8 : Lem_4_8_Spec := by
         unfold swapGaugeWeight
         change (lam ia * (if ia = ia then p ib else if ia = ib then p ia else p ia) - lam ia * p ia) +
           (lam ib * (if ib = ia then p ib else if ib = ib then p ia else p ib) - lam ib * p ib) = _
-        rw [if_pos rfl, if_neg h_ne_idx.symm, if_pos rfl]
+        rw [if_pos (rfl : ia = ia), if_neg h_ne_idx.symm, if_pos (rfl : ib = ib)]
         dsimp [ia, ib]
         ring
       linarith
@@ -1783,6 +1787,7 @@ theorem lem_4_9 : Lem_4_9_Spec := by
         have h_le_sum :
             cattyCoordEnergy mu idx.1 (-lam idx) ≤ cocharEnergy Q mu lam :=
           Finset.single_le_sum
+            (f := fun j : GaugeIndex Q v => cattyCoordEnergy mu j.1 (-lam j))
             (fun j _ => (cattyCoordEnergy_supporting_plane hmu j.1 0 (-lam j)).2.2.2)
             (Finset.mem_univ idx)
         linarith
@@ -2019,7 +2024,7 @@ theorem prop_4_11 : Prop_4_11_Spec := by
         have hfa : f a ≤ f k := hf k a hka
         linarith
       have h_strict_ssub : strictLowSet ⊂ lowSet := by
-        rw [Finset.ssubset_iff_subset_not_subset]
+        rw [Finset.ssubset_def]
         refine ⟨?_, ?_⟩
         · intro a ha
           simp only [strictLowSet, lowSet, Finset.mem_filter, Finset.mem_univ, true_and] at ha ⊢
@@ -2438,7 +2443,7 @@ theorem lem_4_13 : Lem_4_13_Spec := by
       rw [h_split_pair, h_phi_decomp pairC.1 pairC.2] at h_apply
       change (Phi (pairC.1, 0)).1 = d0
       exact (Prod.mk.inj h_apply).1
-    exact ⟨h_split, ⟨LinearEquiv.ofLinear toD0 fromD0
+    exact ⟨h_split, ⟨LinearEquiv.ofLinearMap toD0 fromD0
       (LinearMap.ext h_right) (LinearMap.ext h_left)⟩⟩
   -- [PDA Step 3] k-fold preprojective Künneth isomorphism via Corollary 3.18
   have h_kunneth : ∀ (k : ℕ) (vs : Fin k → DimVec Q), pkg.k0PreprojIso vs :=

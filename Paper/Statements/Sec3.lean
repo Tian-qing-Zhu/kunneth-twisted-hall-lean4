@@ -409,8 +409,8 @@ structure CollisionInductionDatum (Q : FiniteMultiQuiver) (pkg : TwistedPreproje
   affine_vb_over_bh : ∀ (k : ℕ) (H : RGrp) (W : pkg.TestStack),
     pkg.kappaEquiv (affineStack k H) W ↔ pkg.kappaEquiv (bhStack H) W
   /-- Closed collision filtration `D_{≤ 0} ⊂ ... ⊂ D_{≤ k-1}` of `𝔸^k \ Conf_k(ℂ)` for `k ≥ 1`. -/
-  collisionFilt : ∀ (k : ℕ) (H : RGrp), Fin k → pkg.BTStack
-  collisionStrata : ∀ (k : ℕ) (H : RGrp), Fin (k - 1) → pkg.BTStack
+  collisionFilt : ∀ (k : ℕ) (_H : RGrp), Fin k → pkg.BTStack
+  collisionStrata : ∀ (k : ℕ) (_H : RGrp), Fin (k - 1) → pkg.BTStack
   collision_base_empty : ∀ (k : ℕ) (_hk : 1 ≤ k) (H : RGrp),
     Defn31UniversalSpectrumKunneth pkg.kappaEquiv (collisionFilt k H ⟨0, _hk⟩)
   collision_step_loc : ∀ (k : ℕ) (_hk : 1 ≤ k) (H : RGrp) (r : Fin (k - 1)) (W : pkg.TestStack),
