@@ -173,7 +173,8 @@ theorem prop_4_3 : Prop_4_3_Spec := by
           (if (⟨i, a⟩ : GaugeIndex Q v) ∉ S then (1 : ℝ) else 0) = 1 := by
         intro a
         by_cases ha : (⟨i, a⟩ : GaugeIndex Q v) ∈ S <;> simp [ha]
-      simp [h_one]
+      simp_rw [h_one]
+      simp
     rw [h_sum_in S i] at h_tot
     unfold dimSub
     linarith
@@ -210,7 +211,10 @@ theorem prop_4_3 : Prop_4_3_Spec := by
             (Q.adjCount i j : ℝ) *
               ((subsetDimVec S).toReal i * dimSub v (subsetDimVec S) j +
                dimSub v (subsetDimVec S) i * (subsetDimVec S).toReal j) :=
-        sum_edges_eq_adjCount _
+        sum_edges_eq_adjCount (Q := Q)
+          (fun i j =>
+            (subsetDimVec S).toReal i * dimSub v (subsetDimVec S) j +
+            dimSub v (subsetDimVec S) i * (subsetDimVec S).toReal j)
       _ = arrowForm (subsetDimVec S).toReal (dimSub v (subsetDimVec S)) +
           arrowForm (dimSub v (subsetDimVec S)) (subsetDimVec S).toReal := by
         unfold arrowForm
@@ -227,6 +231,7 @@ theorem prop_4_3 : Prop_4_3_Spec := by
     unfold weightPairing indicatorCochar vertexToRealWeight dotI DimVec.toReal
     rw [Fintype.sum_sigma]
     refine Finset.sum_congr rfl fun i _ => ?_
+    dsimp
     rw [← Finset.sum_mul, h_sum_in S i, mul_comm]
   have h_midpoint :
       ∀ S : Finset (GaugeIndex Q v),
@@ -248,7 +253,7 @@ theorem prop_4_3 : Prop_4_3_Spec := by
              (Q.adjCount j i : ℝ) * (k i : ℝ) * (v j : ℝ)) := by
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun i _ => ?_
-        rw [mul_assoc, mul_comm (∑ j : Q.V, _) (k i : ℝ), Finset.mul_sum, Finset.mul_sum]
+        rw [Finset.mul_sum, Finset.sum_mul, Finset.mul_sum]
         refine Finset.sum_congr rfl fun j _ => ?_
         ring
       rw [h1]
@@ -363,7 +368,7 @@ theorem prop_4_3 : Prop_4_3_Spec := by
               have hMem : (⟨Q.src e, a⟩ : GaugeIndex Q v) ∈ (Finset.univ : Finset (GaugeIndex Q v)) :=
                 Finset.mem_univ _
               rw [hEmptyUniv] at hMem
-              exact (Finset.not_mem_empty _ hMem).elim
+              simp at hMem
             rw [hP0, hW0]
             norm_num
           · by_cases hn1 : n = 1
@@ -423,9 +428,11 @@ theorem prop_4_3 : Prop_4_3_Spec := by
                 intro idx
                 dsimp [lam', indicatorCochar, Stop]
                 by_cases hEq : lam idx = M
-                · have hMem : idx ∈ Finset.univ.filter (fun x => lam x = M) := by simp [hEq]
+                · have hMem : idx ∈ Finset.univ.filter (fun x => lam x = M) :=
+                    Finset.mem_filter.mpr ⟨Finset.mem_univ _, hEq⟩
                   rw [if_pos hEq, if_pos hMem]; ring
-                · have hNotMem : idx ∉ Finset.univ.filter (fun x => lam x = M) := by simp [hEq]
+                · have hNotMem : idx ∉ Finset.univ.filter (fun x => lam x = M) :=
+                    fun h => hEq (Finset.mem_filter.mp h).2
                   rw [if_neg hEq, if_neg hNotMem]; ring
               have h_pair_decomp :
                   weightPairing lam dchi =
@@ -447,25 +454,33 @@ theorem prop_4_3 : Prop_4_3_Spec := by
                 intro x y
                 dsimp [lam', indicatorCochar, Stop]
                 by_cases hx : lam x = M <;> by_cases hy : lam y = M
-                · have hxM : x ∈ Finset.univ.filter (fun z => lam z = M) := by simp [hx]
-                  have hyM : y ∈ Finset.univ.filter (fun z => lam z = M) := by simp [hy]
+                · have hxM : x ∈ Finset.univ.filter (fun z => lam z = M) :=
+                    Finset.mem_filter.mpr ⟨Finset.mem_univ _, hx⟩
+                  have hyM : y ∈ Finset.univ.filter (fun z => lam z = M) :=
+                    Finset.mem_filter.mpr ⟨Finset.mem_univ _, hy⟩
                   rw [if_pos hx, if_pos hy, if_pos hxM, if_pos hyM, hx, hy]; simp
-                · have hxM : x ∈ Finset.univ.filter (fun z => lam z = M) := by simp [hx]
-                  have hyM : y ∉ Finset.univ.filter (fun z => lam z = M) := by simp [hy]
+                · have hxM : x ∈ Finset.univ.filter (fun z => lam z = M) :=
+                    Finset.mem_filter.mpr ⟨Finset.mem_univ _, hx⟩
+                  have hyM : y ∉ Finset.univ.filter (fun z => lam z = M) :=
+                    fun h => hy (Finset.mem_filter.mp h).2
                   have hyLe : lam y ≤ M2 := h_le_M2 y hy
                   rw [if_pos hx, if_neg hy, if_pos hxM, if_neg hyM, hx]
                   rw [abs_of_nonneg (by linarith), abs_of_nonneg (by linarith),
                       show |(1 : ℝ) - 0| = 1 by norm_num]
                   ring
-                · have hxM : x ∉ Finset.univ.filter (fun z => lam z = M) := by simp [hx]
-                  have hyM : y ∈ Finset.univ.filter (fun z => lam z = M) := by simp [hy]
+                · have hxM : x ∉ Finset.univ.filter (fun z => lam z = M) :=
+                    fun h => hx (Finset.mem_filter.mp h).2
+                  have hyM : y ∈ Finset.univ.filter (fun z => lam z = M) :=
+                    Finset.mem_filter.mpr ⟨Finset.mem_univ _, hy⟩
                   have hxLe : lam x ≤ M2 := h_le_M2 x hx
                   rw [if_neg hx, if_pos hy, if_neg hxM, if_pos hyM, hy]
                   rw [abs_of_nonpos (by linarith), abs_of_nonpos (by linarith),
                       show |(0 : ℝ) - 1| = 1 by norm_num]
                   ring
-                · have hxM : x ∉ Finset.univ.filter (fun z => lam z = M) := by simp [hx]
-                  have hyM : y ∉ Finset.univ.filter (fun z => lam z = M) := by simp [hy]
+                · have hxM : x ∉ Finset.univ.filter (fun z => lam z = M) :=
+                    fun h => hx (Finset.mem_filter.mp h).2
+                  have hyM : y ∉ Finset.univ.filter (fun z => lam z = M) :=
+                    fun h => hy (Finset.mem_filter.mp h).2
                   rw [if_neg hx, if_neg hy, if_neg hxM, if_neg hyM]
                   simp
               have h_width_decomp :
@@ -510,7 +525,7 @@ theorem lem_4_4 : Lem_4_4_Spec := by
           have h1 : idx.1 = Q.tgt e := congrArg Sigma.fst hEq
           have h2 : idx.2.val = v1 (Q.tgt e) + b.val := by
             simpa [Fin.natAdd] using congrArg (fun z : GaugeIndex Q (dimAdd v1 v2) => z.2.val) hEq
-          rw [← h1] at h2
+          have hv1 : v1 idx.1 = v1 (Q.tgt e) := congrArg v1 h1
           omega
         by_cases hsrc : Q.src e = idx.1
         · rw [if_pos hsrc]
@@ -583,7 +598,7 @@ theorem lem_4_4 : Lem_4_4_Spec := by
           have h2 : idx.2.val = a.val := by
             simpa using congrArg (fun z : GaugeIndex Q (dimAdd v1 v2) => z.2.val) hEq
           have ha_lt : a.val < v1 (Q.src e) := a.isLt
-          rw [← h1] at ha_lt
+          have hv1 : v1 idx.1 = v1 (Q.src e) := congrArg v1 h1
           omega
         by_cases htgt : Q.tgt e = idx.1
         · rw [if_pos htgt]
@@ -666,7 +681,7 @@ theorem lem_4_4 : Lem_4_4_Spec := by
           have h1 : idx.1 = Q.src e := congrArg Sigma.fst hEq
           have h2 : idx.2.val = v1 (Q.src e) + a.val := by
             simpa [Fin.natAdd] using congrArg (fun z : GaugeIndex Q (dimAdd v1 v2) => z.2.val) hEq
-          rw [← h1] at h2
+          have hv1 : v1 idx.1 = v1 (Q.src e) := congrArg v1 h1
           omega
         by_cases htgt : Q.tgt e = idx.1
         · rw [if_pos htgt]
@@ -732,7 +747,7 @@ theorem lem_4_4 : Lem_4_4_Spec := by
           have h2 : idx.2.val = b.val := by
             simpa using congrArg (fun z : GaugeIndex Q (dimAdd v1 v2) => z.2.val) hEq
           have hb_lt : b.val < v1 (Q.tgt e) := b.isLt
-          rw [← h1] at hb_lt
+          have hv1 : v1 idx.1 = v1 (Q.tgt e) := congrArg v1 h1
           omega
         by_cases hsrc : Q.src e = idx.1
         · rw [if_pos hsrc]
@@ -825,12 +840,12 @@ theorem lem_4_4 : Lem_4_4_Spec := by
     by_cases hlt : idx.2.val < v1 idx.1
     · simp only [hlt, ↓reduceDIte, ↓reduceIte, h_orient_add]
       unfold orientationShift
-      simp only [← Finset.sum_sub_distrib, sub_mul]
-      linarith
+      simp only [sub_mul, Finset.sum_sub_distrib]
+      ring
     · simp only [hlt, ↓reduceDIte, ↓reduceIte, h_orient_add]
       unfold orientationShift
-      simp only [← Finset.sum_sub_distrib, sub_mul]
-      linarith
+      simp only [sub_mul, Finset.sum_sub_distrib]
+      ring
   -- [PDA Step 2] Weyl-invariant Koszul-Borel-Weil-Bott Minkowski containment in Defn23QuasiBPSWindow
   have h_bwb :
       ∀ (chi1 : RealWeight Q v1) (chi2 : RealWeight Q v2)
@@ -966,7 +981,6 @@ theorem lem_4_4 : Lem_4_4_Spec := by
           apply Fin.ext
           simp [Fin.natAdd]
         rw [hFin]
-        rfl
     have h_pair_U : ∀ (e : Q.E) (a : Fin (v1 (Q.src e))) (b : Fin (v2 (Q.tgt e))),
         weightPairing lamRot (crossArrowWeightU (v1 := v1) (v2 := v2) e a b) =
           lam1 ⟨Q.src e, a⟩ - lam2 ⟨Q.tgt e, b⟩ := by
@@ -1003,9 +1017,14 @@ theorem lem_4_4 : Lem_4_4_Spec := by
                   ((1 / (2 : ℝ)) - epsV e a b) * crossArrowWeightV (v1 := v1) (v2 := v2) e a b x)) := by
         unfold weightPairing
         simp_rw [h_raw_simp, mul_add, Finset.sum_add_distrib]
-      rw [h_split, h_pair_block]
-      congr 2
-      · simp_rw [Finset.mul_sum]
+      have h_termU :
+          (∑ x : GaugeIndex Q (dimAdd v1 v2),
+            lamRot x *
+              (∑ e : Q.E, ∑ a : Fin (v1 (Q.src e)), ∑ b : Fin (v2 (Q.tgt e)),
+                (epsU e a b - (1 / (2 : ℝ))) * crossArrowWeightU (v1 := v1) (v2 := v2) e a b x)) =
+          (∑ e : Q.E, ∑ a : Fin (v1 (Q.src e)), ∑ b : Fin (v2 (Q.tgt e)),
+            (epsU e a b - (1 / (2 : ℝ))) * (lam1 ⟨Q.src e, a⟩ - lam2 ⟨Q.tgt e, b⟩)) := by
+        simp_rw [Finset.mul_sum]
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun e _ => ?_
         rw [Finset.sum_comm]
@@ -1023,7 +1042,14 @@ theorem lem_4_4 : Lem_4_4_Spec := by
             refine Finset.sum_congr rfl fun x _ => by ring
           _ = (epsU e a b - (1 / (2 : ℝ))) * (lam1 ⟨Q.src e, a⟩ - lam2 ⟨Q.tgt e, b⟩) := by
             rw [h_pair_U]
-      · simp_rw [Finset.mul_sum]
+      have h_termV :
+          (∑ x : GaugeIndex Q (dimAdd v1 v2),
+            lamRot x *
+              (∑ e : Q.E, ∑ a : Fin (v2 (Q.src e)), ∑ b : Fin (v1 (Q.tgt e)),
+                ((1 / (2 : ℝ)) - epsV e a b) * crossArrowWeightV (v1 := v1) (v2 := v2) e a b x)) =
+          (∑ e : Q.E, ∑ a : Fin (v2 (Q.src e)), ∑ b : Fin (v1 (Q.tgt e)),
+            ((1 / (2 : ℝ)) - epsV e a b) * (lam2 ⟨Q.src e, a⟩ - lam1 ⟨Q.tgt e, b⟩)) := by
+        simp_rw [Finset.mul_sum]
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun e _ => ?_
         rw [Finset.sum_comm]
@@ -1041,6 +1067,7 @@ theorem lem_4_4 : Lem_4_4_Spec := by
             refine Finset.sum_congr rfl fun x _ => by ring
           _ = ((1 / (2 : ℝ)) - epsV e a b) * (lam2 ⟨Q.src e, a⟩ - lam1 ⟨Q.tgt e, b⟩) := by
             rw [h_pair_V]
+      rw [h_split, h_pair_block, h_termU, h_termV]
     have h_width_tot :
         tripledWindowWidth Q (dimAdd v1 v2) lamRot =
           tripledWindowWidth Q v1 lam1 +
@@ -1218,10 +1245,19 @@ theorem ex_4_6 : Ex_4_6_Spec := by
         arrowForm (Q := oneVertexNoArrowQuiver)
           (subsetDimVec S1).toReal (dimSub (fun _ => 2) (subsetDimVec S1)) = 0 := by
       unfold arrowForm
-      simp [hAdj0]
+      refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => ?_
+      cases i
+      cases j
+      rw [hAdj0]
+      simp
     have hPair1 : weightPairing (indicatorCochar S1) adjointWeight11 = 1 := by
       unfold weightPairing indicatorCochar
-      simp [S1, adjointWeight11, idx1]
+      rw [Finset.sum_eq_single idx1]
+      · simp [S1, adjointWeight11, idx1]
+      · intro j _ hj
+        have hnot : j ∉ S1 := by simpa [S1] using hj
+        simp [hnot]
+      · intro hnot; exact (hnot (Finset.mem_univ idx1)).elim
     rw [hDot0, hAf0, hPair1] at hB
     linarith
   -- [PDA Step 3] Twisted determinant ranks (r, s, r - s) = (1, 0, 1) and Demazure Euler identities
@@ -1257,6 +1293,25 @@ theorem ex_4_6 : Ex_4_6_Spec := by
   exact ⟨h_zero_only, h_adj_out, h_ranks, h_demazure⟩
 
 /-! ## §4.3 Catty-Corner Convexity, Cell Partition & Semiorthogonal Decomposition (`4.7`–`4.12`) -/
+
+/-- Continuity of finite sums `x ↦ ∑ i ∈ s, f i x` into `ℝ` (`§4.3`). -/
+private lemma finset_sum_continuous {X ι : Type*} [TopologicalSpace X] (s : Finset ι)
+    (f : ι → X → ℝ) (hf : ∀ i ∈ s, Continuous (f i)) :
+    Continuous (fun x => ∑ i ∈ s, f i x) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    simpa using (continuous_const : Continuous fun _ : X => (0 : ℝ))
+  | @insert a s ha ih =>
+    have h1 : Continuous (f a) := hf a (Finset.mem_insert_self a s)
+    have h2 : Continuous (fun x => ∑ i ∈ s, f i x) :=
+      ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
+    have h_eq : (fun x => ∑ i ∈ insert a s, f i x) =
+        (fun x => f a x + ∑ i ∈ s, f i x) := by
+      funext x
+      exact Finset.sum_insert ha
+    rw [h_eq]
+    exact h1.add h2
 
 /-- Each coordinate `t ↦ μ_i(t)` of a catty-corner curve is bijective `ℝ → ℝ`. -/
 private lemma catty_coord_bijective {Q : FiniteMultiQuiver} {mu : ℝ → Q.V → ℝ}
@@ -1294,9 +1349,11 @@ private lemma cattyCoordEnergy_supporting_plane {Q : FiniteMultiQuiver} {mu : �
       (cattyCoordEnergy mu i b - cattyCoordEnergy mu i a) - a * (mu b i - mu a i) =
         ∫ s in a..b, (mu b i - mu s i) := by
     intro a b
-    have h_adj := intervalIntegral.integral_add_adjacent_intervals
-      ((hmu.continuous_coord i).intervalIntegrable 0 a)
-      ((hmu.continuous_coord i).intervalIntegrable a b)
+    have h_adj : (∫ s in (0 : ℝ)..a, mu s i) + (∫ s in a..b, mu s i) =
+        ∫ s in (0 : ℝ)..b, mu s i :=
+      intervalIntegral.integral_add_adjacent_intervals
+        ((hmu.continuous_coord i).intervalIntegrable 0 a)
+        ((hmu.continuous_coord i).intervalIntegrable a b)
     have h_alg :
         (cattyCoordEnergy mu i b - cattyCoordEnergy mu i a) - a * (mu b i - mu a i) =
           (b - a) * mu b i - ∫ s in a..b, mu s i := by
@@ -1304,9 +1361,11 @@ private lemma cattyCoordEnergy_supporting_plane {Q : FiniteMultiQuiver} {mu : �
       linarith [h_adj]
     have h_const : (∫ _ in a..b, mu b i) = (b - a) * mu b i := by
       simp [intervalIntegral.integral_const, smul_eq_mul]
-    have h_sub := intervalIntegral.integral_sub
-      (continuous_const.intervalIntegrable a b)
-      ((hmu.continuous_coord i).intervalIntegrable a b)
+    have h_sub : (∫ s in a..b, (mu b i - mu s i)) =
+        (∫ _ in a..b, mu b i) - (∫ s in a..b, mu s i) :=
+      intervalIntegral.integral_sub
+        (continuous_const.intervalIntegrable a b)
+        ((hmu.continuous_coord i).intervalIntegrable a b)
     linarith [h_alg, h_const, h_sub]
   have h_pos_core : ∀ a b : ℝ, a ≠ b →
       0 < (cattyCoordEnergy mu i b - cattyCoordEnergy mu i a) - a * (mu b i - mu a i) := by
@@ -1506,7 +1565,7 @@ theorem lem_4_7 : Lem_4_7_Spec := by
     let Fw : RealWeight Q v → ℝ :=
       fun p => ∑ idx : GaugeIndex Q v, psiCoord idx.1 (w idx - orientationShift Q v idx.1 - p idx)
     have hFw_cont : Continuous Fw := by
-      refine continuous_finset_sum Finset.univ fun idx _ => ?_
+      refine finset_sum_continuous Finset.univ _ fun idx _ => ?_
       exact (h_psi_cont idx.1).comp (continuous_const.sub (continuous_apply idx))
     rcases PD.isCompact.exists_isMinOn PD.nonempty hFw_cont.continuousOn with ⟨p0, hp0_mem, hp0_min⟩
     have hMin : ∀ p ∈ PD.carrier, Fw p0 ≤ Fw p := isMinOn_iff.mp hp0_min
@@ -1531,7 +1590,7 @@ theorem lem_4_7 : Lem_4_7_Spec := by
         ∑ idx : GaugeIndex Q v,
           (- invMu idx.1 (w idx - orientationShift Q v idx.1 - ps s idx)) * (q idx - p0 idx)
       have h_dir_cont : Continuous dirFn := by
-        refine continuous_finset_sum Finset.univ fun idx _ => ?_
+        refine finset_sum_continuous Finset.univ _ fun idx _ => ?_
         have h_arg : Continuous (fun s : ℝ => w idx - orientationShift Q v idx.1 - ps s idx) := by
           dsimp [ps]
           continuity
@@ -1803,10 +1862,13 @@ theorem lem_4_9 : Lem_4_9_Spec := by
             |(w idx : ℝ)| ≤
               |(w idx : ℝ) - orientationShift Q v idx.1 - mu (-lam idx) idx.1| +
               |orientationShift Q v idx.1| + |mu (-lam idx) idx.1| := by
-          have h1 := abs_add
+          have h_tri_aux : ∀ x y : ℝ, |x + y| ≤ |x| + |y| := fun x y =>
+            abs_le.mpr ⟨by linarith [neg_abs_le x, neg_abs_le y],
+                        by linarith [le_abs_self x, le_abs_self y]⟩
+          have h1 := h_tri_aux
             ((w idx : ℝ) - orientationShift Q v idx.1 - mu (-lam idx) idx.1)
             (orientationShift Q v idx.1 + mu (-lam idx) idx.1)
-          have h2 := abs_add (orientationShift Q v idx.1) (mu (-lam idx) idx.1)
+          have h2 := h_tri_aux (orientationShift Q v idx.1) (mu (-lam idx) idx.1)
           have h_eq :
               ((w idx : ℝ) - orientationShift Q v idx.1 - mu (-lam idx) idx.1) +
               (orientationShift Q v idx.1 + mu (-lam idx) idx.1) = (w idx : ℝ) := by ring
@@ -1879,7 +1941,6 @@ theorem lem_4_10 : Lem_4_10_Spec := by
       rw [← h_weyl_energy lam sigma]
       unfold cocharEnergy weightPairing cocharSlopePoint weylActWeight
       dsimp [term]
-      simp only [← Finset.sum_sub_distrib]
       calc
         (∑ idx : GaugeIndex Q v,
             (cattyCoordEnergy mu idx.1 (-lam ⟨idx.1, (sigma idx.1).symm idx.2⟩) -
@@ -2254,6 +2315,7 @@ theorem thm_4_12 : Thm_4_12_Spec := by
       rw [Fintype.sum_sigma]
       refine Finset.sum_congr rfl fun i _ => ?_
       simp
+      ring
     have h_nn : 0 ≤ cattyCornerBlockEnergy Q mu w t := by
       unfold cattyCornerBlockEnergy
       refine Finset.sum_nonneg fun i _ => ?_
@@ -2283,7 +2345,7 @@ theorem thm_4_12 : Thm_4_12_Spec := by
         mul_lt_mul_of_pos_left (hmu.strictMono_coord i0 ht) (Nat.cast_pos.mpr hi0)
       exact Finset.sum_lt_sum h_le ⟨i0, Finset.mem_univ i0, h_lt⟩
     have hg_cont : Continuous gFn := by
-      refine continuous_finset_sum Finset.univ fun i _ => ?_
+      refine finset_sum_continuous Finset.univ _ fun i _ => ?_
       exact continuous_const.mul (hmu.continuous_coord i)
     let restAt0 : ℝ := ∑ i ∈ Finset.univ.erase i0, (w i : ℝ) * mu 0 i
     have h_top : ∀ᶠ t in Filter.atTop, max 0 ((d : ℝ) - restAt0) ≤ mu t i0 :=
@@ -2339,12 +2401,22 @@ theorem lem_4_13 : Lem_4_13_Spec := by
   intro Q pkg hBGT hTho hLur hKoszul _hPT RGrp C IF_all m
   -- [PDA Step 1] Shifted line curve μ_m(s) = m + s 1 is catty-corner with quadratic energy (1/2)|w|t²
   have h_is_catty : IsCattyCornerCurve Q (shiftedLineCurve m) :=
-    { continuous_coord := fun i => continuous_const.add continuous_id
-      strictMono_coord := fun i _ _ hlt => add_lt_add_left hlt (m i)
-      tendsto_atTop := fun i =>
-        Filter.Tendsto.const_add (m i) Filter.tendsto_id
-      tendsto_atBot := fun i =>
-        Filter.Tendsto.const_add (m i) Filter.tendsto_id }
+    { continuous_coord := fun _ => continuous_const.add continuous_id
+      strictMono_coord := fun _ _ _ hlt => by
+        unfold shiftedLineCurve
+        linarith
+      tendsto_atTop := fun i => by
+        rw [Filter.tendsto_atTop]
+        intro b
+        refine Filter.eventually_atTop.mpr ⟨b - m i, fun s hs => ?_⟩
+        unfold shiftedLineCurve
+        linarith
+      tendsto_atBot := fun i => by
+        rw [Filter.tendsto_atBot]
+        intro b
+        refine Filter.eventually_atBot.mpr ⟨b - m i, fun s hs => ?_⟩
+        unfold shiftedLineCurve
+        linarith }
   have h_quad_energy :
       ∀ (w : DimVec Q) (t : ℝ),
         cattyCornerBlockEnergy Q (shiftedLineCurve m) w t =
@@ -2635,8 +2707,7 @@ theorem lem_4_15 : Lem_4_15_Spec := by
         bicharacterUnit q t u1 v1 * bicharacterUnit q t (dimAdd u1 v1) w =
           bicharacterUnit q t v1 w * bicharacterUnit q t u1 (dimAdd v1 w) := by
       rw [h_left_add u1 v1 w, h_right_add u1 v1 w]
-      rw [← mul_assoc, mul_comm (bicharacterUnit q t v1 w) (bicharacterUnit q t u1 v1),
-          mul_assoc]
+      rw [← mul_assoc, mul_comm]
     exact ⟨h_left_add u1 u2 v1, h_right_add u1 v1 v2, h_z1, h_z2, h_cocycle⟩
   -- [PDA Step 3] Coboundary symmetry obstruction and non-loop arrow witness C(e_i, e_j) = u₀ ≠ 1 = C(e_j, e_i)
   have h_no_coboundary :

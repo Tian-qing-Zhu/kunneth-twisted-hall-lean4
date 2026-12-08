@@ -182,7 +182,7 @@ theorem ex_3_4 : Ex_3_4_Spec := by
       rw [← Matrix.mul_assoc, Matrix.trace_mul_comm]
     have h4 : Matrix.trace (omega2 * (Y2 * X2)) = Matrix.trace (Y2 * (X2 * omega2)) := by
       rw [Matrix.trace_mul_comm omega2 (Y2 * X2), Matrix.mul_assoc]
-    simp only [mul_add, mul_sub, Matrix.mul_add, Matrix.mul_sub,
+    simp only [mul_add, mul_sub, Matrix.mul_sub,
       Matrix.trace_add, Matrix.trace_sub, h1, h2, h3, h4]
     ring
   -- [PDA Step 2] Vanishing on the ω-cut moment locus and Y-cut incidence locus

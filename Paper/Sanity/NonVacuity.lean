@@ -40,21 +40,21 @@ def twoVertexMultiLoopQuiver : FiniteMultiQuiver where
 
 /-- Dimension vector `v = (2, 1)` on `twoVertexMultiLoopQuiver`. -/
 def sampleDimVec : DimVec twoVertexMultiLoopQuiver :=
-  fun b => if b then 1 else 2
+  fun b => if b = true then 1 else 2
 
 /-- Concrete `K = 2` refined Jordan datum for `v = (2, 1)` featuring empty off-diagonal partitions `[]`:
     column `0` has `([2], [])` (`M_0 = 2`), column `1` has `([], [1])` (`M_1 = 1`). -/
 def sampleJordanDatum : Defn35RefinedJordanDatum twoVertexMultiLoopQuiver sampleDimVec where
   K := 2
   blocks := fun b r =>
-    if !b ∧ r.val = 0 then
+    if b = false ∧ r.val = 0 then
       ⟨[2], by intro p hp; simp at hp; omega⟩
-    else if b ∧ r.val = 1 then
+    else if b = true ∧ r.val = 1 then
       ⟨[1], by intro p hp; simp at hp; omega⟩
     else
       ⟨[], by intro p hp; cases hp⟩
   row_sum := by
-    intro b
+    intro (b : Bool)
     cases b <;> decide
   col_nonempty := by
     intro r
@@ -131,7 +131,7 @@ def sampleCollisionDatum : CollisionInductionDatum twoVertexMultiLoopQuiver samp
   collisionStrata := fun _ _ _ => ()
   collision_base_empty := fun _ _ _ _ => trivial
   collision_step_loc := fun _ _ _ _ _ _ => trivial
-  collision_stratum_from_smaller := fun _ _ _ _ _ => trivial
+  collision_stratum_from_smaller := fun _ _ _ _ _ _ => trivial
   collision_complement_loc := fun _ _ _ _ _ => trivial
   leviPermGroup := fun _ _ => ()
   unipotent_inflation_conf := fun _ _ _ => Iff.rfl
@@ -200,7 +200,7 @@ theorem nonvacuity_sec1_main :
           (twoVertexMultiLoopQuiver.adjCount j false : ℝ)) *
           (sampleDimVec j : ℝ) ≠ 0
     rw [Fintype.sum_bool]
-    simp only [sampleDimVec, h00, h01, h10]
+    simp [sampleDimVec, h00, h01, h10]
     norm_num
   · intro m hm
     simp
@@ -275,7 +275,8 @@ theorem nonvacuity_sec4_slope_and_bicharacter :
     VVPadNegutHallShuffleLiterature twoVertexMultiLoopQuiver sampleTwistedPkg := by
   refine ⟨unitCattyCurve_isCatty, (zeroWeylPolytope _ _).nonempty, ?_, ?_, ?_, sample_pt, sample_shuffle⟩
   · intro S
-    simp only [dotI, intToRealWeight, weightPairing, mul_zero, Finset.sum_const_zero, zero_sub, zero_add]
+    simp only [dotI, intToRealWeight, weightPairing, Int.cast_zero, zero_mul, mul_zero,
+      Finset.sum_const_zero, zero_sub, zero_add]
     have hk_le : ∀ i : twoVertexMultiLoopQuiver.V,
         subsetDimVec S i ≤ sampleDimVec i := by
       intro i
